@@ -13,12 +13,15 @@
 #		make clean 			remove every app's build directory
 #		make list 			show the apps that will be processed
 #		make emulators		build every app for the PC (SDL3), into build/<app>
+#		make test 			every test that runs on the PC, at once. See documents/development/tests.md
 #
 # *******************************************************************************************
 
 APPS := $(patsubst %/Makefile,%,$(wildcard source/flare/Makefile source/tests/*/Makefile))
 
-.PHONY: build compile clean list emulators
+TESTS := $(patsubst %/Makefile,%,$(wildcard source/components/*/test/Makefile))
+
+.PHONY: build compile clean list emulators test pictures $(TESTS)
 
 build compile clean:
 	@for app in $(APPS); do \
@@ -34,3 +37,13 @@ emulators:
 
 list:
 	@for app in $(APPS); do echo $$app; done
+
+test: $(TESTS) pictures
+
+$(TESTS):
+	@$(MAKE) -s -C $@ test
+
+pictures:
+	@$(MAKE) -s -C source/flare emulator > /dev/null
+	@test -f build/hitch.fl1 || python3 source/scripts/buildfl1.py
+	@python3 source/tests/pictures/pictures.py

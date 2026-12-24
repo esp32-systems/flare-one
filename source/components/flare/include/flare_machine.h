@@ -79,6 +79,7 @@ bool FLARELoad(const uint8_t *data,int size);                                   
 bool FLARELoadFile(const char *name);                                               // From the storage
 
 //      flare_sound.c
+extern uint32_t fsndBreaks;                                                         // Times the sound has been broken
 bool FSNDInitialise(int frequency);
 void FSNDReset(void);
 void FSNDLine(void);                                                                // Each line : take what the DSP has sent

@@ -235,7 +235,7 @@ class Storage:
 FRAME_RATE = 11822983 / (312 * 757)                                             # 50.06 frames a second
 
 REGISTERS = ["AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","EI","HALT","INT","B0","B1","B2","B3"]
-CHIPS = ["Line","Screen","Blitter running","Its commands","Its writes","DSP running","Its PC","Its instructions","DAC values","DMAs"]
+CHIPS = ["Line","Screen","Blitter running","Its commands","Its writes","DSP running","Its PC","Its instructions","DAC values","DMAs","Sound breaks"]
 
 #
 #       Keys, by name, as their USB codes. SHIFT, CTRL, ALT and WIN are bits of a byte.

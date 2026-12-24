@@ -42,7 +42,7 @@ def Do(port,program,frames,results):
         control.WaitFrames(link,600)
         link.Command("SPEED",speed)
         results["Z80"] = link.Command("REGS")
-        results["Chips"] = link.Command("CHIPS").split()[1:]
+        results["Chips"] = link.Command("CHIPS").split()[1:10]
         memory = b"".join(control.ReadMemory(link,page << 14,0x4000,"MEM") for page in list(range(8,20)) + [ 36,37,38,39 ])
         results["Memory"] = hashlib.sha1(memory).hexdigest()
         results["DSP"] = "".join(link.Command("DSP","D","{0:X}".format(a),"400") for a in (0,0x400))

@@ -37,6 +37,7 @@ static uint32_t seen;                                                           
 static uint32_t lineStart;                                                          // The DSP's count then
 static uint32_t position = 0;                                                       // The sound task's, between two samples
 static bool playing = false;
+uint32_t fsndBreaks = 0;
 
 bool FSNDInitialise(int frequency) {
     if (samples == NULL) samples = calloc(QUEUE * 2,sizeof(int16_t));
@@ -92,14 +93,14 @@ void FSNDGetLevels(int *left,int *right) { *left = level[0];*right = level[1]; }
  */
 void KEEPINRAM(FSNDFill)(int16_t *stereo,int frames) {
     uint32_t have = __atomic_load_n(&added,__ATOMIC_ACQUIRE) - taken;
-    if (have > wanted * 3) { taken = added - wanted;have = wanted; }                // Far too many : it was stopped, or is flat out
+    if (have > wanted * 3) { taken = added - wanted;have = wanted;fsndBreaks++; }  // Far too many : it is flat out
     if (!playing && have >= wanted) playing = true;
     int step = ONE + ((int)have - (int)wanted) * 8;                                 // Up to 1% or so
     if (step > ONE * 101 / 100) step = ONE * 101 / 100;
     if (step < ONE * 99 / 100) step = ONE * 99 / 100;
     static int16_t last[2];
     for (int i = 0;i < frames;i++) {
-        if (have < 2) playing = false;
+        if (have < 2 && playing) { playing = false;fsndBreaks++; }
         if (playing) {
             const int16_t *a = samples + (taken % QUEUE) * 2,*b = samples + ((taken + 1) % QUEUE) * 2;
             for (int c = 0;c < 2;c++) last[c] = a[c] + (((b[c] - a[c]) * (int)(position >> 1)) >> 15);

@@ -33,7 +33,7 @@
 //                                  halted, 1 if the interrupt line is held, and the four banks
 //      SETREG <reg> <value>        One of the first eight
 //      CHIPS                       OK <line> <screen, 1 or 2> <blitter running> <its commands> <writes> <DSP running> <its PC>
-//                                  <instructions> <DAC values> <DMAs>
+//                                  <instructions> <DAC values> <DMAs> <breaks in the sound>
 //      PEEK <address> <n>          OK <data> : up to 4096 bytes, as the Z80 sees them now
 //      POKE <address> <data>
 //      MEM <address> <n>           The same, anywhere in the 1MB
@@ -302,9 +302,9 @@ static void _SetRegister(void) {
 
 static void _Chips(void) {
     const uint32_t values[] = { flare.line,(fvid.command1 & 0x40) ? 2 : 1,blt.running,blt.commands,blt.writes,flare.dspRunning,fdsp.pc,
-                                fdsp.total,fdsp.outputs,fdsp.dmas };
+                                fdsp.total,fdsp.outputs,fdsp.dmas,fsndBreaks };
     _Reply("OK");
-    for (int i = 0;i < 10;i++) _AddText(" %X",values[i]);
+    for (int i = 0;i < 11;i++) _AddText(" %X",values[i]);
 }
 
 /**

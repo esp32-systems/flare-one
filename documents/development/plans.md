@@ -196,7 +196,7 @@ Each phase ends with it working on the PC and built for the board, and a commit 
 
 ### 8. The menu, settings and finishing
 
-- [x] The menu : disks, programs, restart, volume, joystick, the 50Hz display. (50Hz is `c128`'s, and hasn't been tried here.)
+- [x] The menu : disks, programs, restart, volume, joystick, the 50Hz display. (50Hz is `c128`'s. The owner tried it on the board, and it seems fine.)
 - [x] Settings kept in a file, `flare.cfg`.
 - [x] Pictures compared with Slipstream's, by a script. (The demo's : all its pixels, but for the colour of the text. CP/M's weren't, as nothing here could type to it.)
 - [x] The time the blitter and refresh really take (guide, pages 7 to 9). (As it says. Its idle cycles are a guess.)

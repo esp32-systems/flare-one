@@ -16,8 +16,7 @@ An emulator of the Flare One : a Z80, a blitter, a DSP and a direct colour video
 
 Nothing is planned. What the owner hasn't seen or heard is in `../validation.md`, "User tested". These would be worth doing :
 
-- Look at the board's monitor, and listen to it. Everything so far was seen by `control.py shot`, and heard by looking at samples.
-- Try the menu's 50Hz display. It is `c128`'s, and hasn't been tried here.
+- Try the other programs on the board's monitor. The owner has seen the 50Hz display, which seems fine, and heard the demo's explosion.
 - Try a real keyboard, gamepad and mouse on the board. `control.py` put keys in at the same place as USB's, and pretended to be the mouse on the PC and the joystick.
 
 ## What was checked, and what wasn't

@@ -9,7 +9,8 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      The DAC holds each side's last value. Core 0 makes samples at the output's rate, each the average of what
+//      The DAC holds each side's last value. 8000 is the middle, as the demo's silence is that. (Bit 0 of the
+//      general output mutes it.) Core 0 makes samples at the output's rate, each the average of what
 //      was held during it, and puts them in a queue. The sound task takes them, a little quicker or slower
 //      to keep the queue about as full as it should be, as the two clocks are never quite the same.
 //
@@ -77,7 +78,7 @@ void KEEPINRAM(FSNDLine)(void) {
         if (time < at) time = at;
         if (time > LINE_TIME) time = LINE_TIME;
         _Pass(time - at);at = time;
-        if (!(flare.output & 1)) level[(o->side == FDSP_LEFT) ? 0 : 1] = o->value;  // (Bit 0 mutes it.)
+        if (!(flare.output & 1)) level[(o->side == FDSP_LEFT) ? 0 : 1] = (int16_t)(o->value ^ 0x8000);
     }
     if (flare.output & 1) level[0] = level[1] = 0;
     _Pass(LINE_TIME - at);

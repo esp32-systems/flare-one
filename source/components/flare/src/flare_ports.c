@@ -193,6 +193,7 @@ static void KEEPINRAM(_Write)(uint8_t port,uint8_t data) {
         case 0x30: case 0x31: case 0x32: case 0x33:
             FDCWrite(port - 0x30,data);return;
         case 0x50: case 0x51: case 0x52: case 0x53:
+            if (port == 0x51) VIDFlush();                                           // The lines before it have the old colour.
             FVIDPaletteWrite(port - 0x50,data);return;
         case 0xE0:  KEYWriteWheel(data);return;
         case 0xC0:  return;                                                         // The demo's chair, which moved

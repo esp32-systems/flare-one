@@ -303,7 +303,7 @@ def Dump(address,data):
 #
 #       An .FL1 program : F1, then C8 segment offset unknown size data, and CA segment offset to start it.
 #
-def LoadProgram(link,data):
+def ProgramParts(data):                                                         # [(address,data),...],start
     parts,start,p = [],None,0
     def Word(at): return data[at] | (data[at + 1] << 8)
     while p < len(data):
@@ -315,6 +315,10 @@ def LoadProgram(link,data):
         elif kind == 0xCA: start,p = Word(p + 2),p + 4
         elif kind != 0xF1: raise ControlError("It isn't an .FL1 program")
     if start is None: raise ControlError("It doesn't say where it starts")
+    return parts,start
+
+def LoadProgram(link,data):
+    parts,start = ProgramParts(data)
     link.Command("PAUSE")
     link.Command("START","{0:X}".format(start))
     for address,some in parts: WriteMemory(link,address,some,"MPOKE")

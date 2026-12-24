@@ -38,6 +38,7 @@
 //      POKE <address> <data>
 //      MEM <address> <n>           The same, anywhere in the 1MB
 //      MPOKE <address> <data>      (Not the ROM)
+//      FILL <address> <n>          Zeros, anywhere in the 1MB
 //      PORT <port> [<data>]        OK <data> : read a port (which can change it), or written
 //      DSP <P or D> <address> <n>  OK <data> : n words, low byte first, of its program or data
 //      RESET
@@ -327,6 +328,13 @@ static void _Poke(bool isZ80) {
     _Reply("OK");
 }
 
+static void _Fill(void) {
+    uint32_t address,count;
+    if (!_Number(1,&address) || !_Number(2,&count) || address + count > 0x100000) { _Error("arguments",0);return; }
+    while (count-- > 0) MEMWrite(address++,0);
+    _Reply("OK");
+}
+
 static void _Port(void) {
     uint32_t port,value;
     if (!_Number(1,&port) || port > 0xFF) { _Error("arguments",0);return; }
@@ -547,6 +555,7 @@ static void _Execute(void) {
     else if (strcmp(word,"POKE") == 0) _Poke(true);
     else if (strcmp(word,"MEM") == 0) _Peek(false);
     else if (strcmp(word,"MPOKE") == 0) _Poke(false);
+    else if (strcmp(word,"FILL") == 0) _Fill();
     else if (strcmp(word,"PORT") == 0) _Port();
     else if (strcmp(word,"CHIPS") == 0) _Chips();
     else if (strcmp(word,"DSP") == 0) _DSPMemory();

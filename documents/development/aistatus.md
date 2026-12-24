@@ -45,7 +45,7 @@ These are `c128`'s rules, taken to be wanted here too :
 
 ## Traps
 
-- **The 50Hz display's timing is 2112 x 757 at 80MHz, so that nothing in a line is rounded on the DSI link.** HDMI's own, at 74.25MHz, needs the audio PLL, which this board's chip (v1.3) can't use for the display : ESP-IDF aborts, and the board restarts for ever. `c128` still has the old timing, 2128 x 750.
+- **The 50Hz display's timing is 2112 x 757 at 80MHz, so that nothing in a line is rounded on the DSI link.** HDMI's own, at 74.25MHz, needs the audio PLL, which this board's chip (v1.3) can't use for the display : ESP-IDF aborts, and the board restarts for ever. `c128` has 2112 x 756, for its own rate.
 - **Read "Where the guide is wrong" in `hardware.md` before changing the video, blitter or DSP.**
 - **The blitter stops while the interrupt line is active, whether or not the Z80 has interrupts on.**
 - A `.FL1` file expects a ROM's interrupt routine at `40038`, which Slipstream puts there. `FLAREStart()` does that.

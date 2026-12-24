@@ -48,8 +48,6 @@ Thumbs.db
 #
 source/runtime/storage/
 #
-#       The ROMs, disks, demo and guide aren't free to publish.
+#       Made from the ROMs in software/ by the build.
 #
-software/
-documents/*.pdf
 rom.c

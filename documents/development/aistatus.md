@@ -31,7 +31,7 @@ Phase 2 in `plans.md` : the ports, the frame loop and interrupts, so the ROM sta
 - **The Z80 is the C128's** (the owner, 24th December 2026), not the Enterprise's : `/aux/claude/c128/source/components/z80`. Its instructions are made by `/aux/claude/spec-next/source/scripts/z80gen.py`.
 - Other code is copied only from `/aux/claude`, and noted in `plans.md`, "What is reused". Don't change the other projects.
 - Slipstream and MAME are read for facts and run to compare with, never copied.
-- Never commit, or put anywhere else, the ROMs, disks or games, unless the owner says so.
+- The guide and `software/` are in git, and this project is MIT licensed (the owner, 24th December 2026).
 
 These are `c128`'s rules, taken to be wanted here too :
 

@@ -150,7 +150,7 @@ An instruction is 5 bits of code and 11 of address. All numbers are two's comple
 - **OFFSET** : the address of the instruction after it is the data that the instruction before it used [31].
 - **INTRUDE** : a word is moved to or from the Z80's port. Into the DSP only if the Z80 has just written one [31].
 - A program is loaded with the DSP stopped. The guide says it is run as it loads [32]. That isn't done, and the demo doesn't mind.
-- **The data port with the DSP stopped** goes straight to its memory (demo). Running, it waits for an INTRUDE. In the status, bit 0 is that half a word has been sent, 1 that a written one is waiting, 2 that the address was changed and that word hasn't been fetched. The guide only says "busy".
+- **The data port with the DSP stopped** goes straight to its memory (demo). Running, it waits for an INTRUDE. In the status, bit 0 is that half a word has been sent, 1 that a written one is waiting, 2 that the address was changed and that word hasn't been fetched. A write to port 11h changes it too : one INTRUDE stores the word, and the next fetches the new one [31]. The guide only says "busy".
 
 ## The keyboard
 

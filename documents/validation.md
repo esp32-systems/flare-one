@@ -26,5 +26,5 @@ All that are known of. They are in `software/flareone` and `software/sources`.
 | `DEMO` | Not known yet | ✓ | ✓ |  | Not known | Asks for a disk of samples, which there isn't. The same |
 | Hitchhikers demo : pictures | Blitter | ✓ | ✓ |  | Copies, characters and lines | All of it, until it starts again. The still parts are Slipstream's to the pixel, but for the colour of the text (`development/hardware.md`). The same, after 24,500 frames |
 | Hitchhikers demo : 3D | DSP, DMA, blitter | ✓ | ✓ |  | The DSP's arithmetic, in step with the Z80 | All eight shapes turn smoothly. The same |
-| Hitchhikers demo : samples | DSP, DAC | ✓ | ✓ |  | INTRUDE, and sound | The explosion is played on both sides, by its samples. **Nobody has listened to it yet** |
+| Hitchhikers demo : samples | DSP, DAC | ✓ | ✓ |  | INTRUDE, and sound | The explosion is played on both sides, by its samples. Heard on the board by the owner. It is the only sound in the demo : after it, the DSP has the 3D program, which makes none |
 | Hitchhikers demo : the hand | Controller at E0h | ✓ |  |  | Choosing things | The mouse moves it, and choosing the German flag made it German |

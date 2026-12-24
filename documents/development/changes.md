@@ -4,6 +4,7 @@ What has changed, newest first.
 
 ## 24th December 2026
 
+- After writing to the DSP by port 11h, the status is busy until the next word has been fetched. A program that read it straight afterwards had its own word back. There is a test for it.
 - **All the phases are done.** The ROM, CP/M and its programs, and the Hitchhikers demo run on the board and the PC, and do the same on both.
 - The machine : ports, interrupts, keyboard, joystick, disks, sound, `.FL1` files, the menu, settings, and `control.py`.
 - The video chip, the blitter and the disk controller, with tests for each. `make test` runs them all.

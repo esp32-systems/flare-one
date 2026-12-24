@@ -5,6 +5,7 @@
 | | Against | |
 | --- | --- | --- |
 | `source/components/z80/test` | Itself | The wait states : 7,164 instructions, against the bytes each really read and wrote |
+| `source/components/flare/test` | A plain model | The Z80 reading and writing the running DSP's memory, by its ports |
 | `source/components/flaredsp/test` | Worked out, and a plain model | 1,000 random programs, and short ones for what the guide describes |
 | `source/components/flareblit/test` | Worked out from the guide, and itself | Each loop type, mode and comparison, and lines. 3,000 random commands by its quick routines and its general one |
 | `source/components/flarevideo/test` | Worked out | Single pixels in each mode, scrolling, the interrupt, the beam, the palette, genlock |

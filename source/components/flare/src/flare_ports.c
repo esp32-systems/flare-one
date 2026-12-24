@@ -21,8 +21,8 @@
 static int dspClock = 0;                                                            // How far the DSP has run in this line
 static bool second[8];                                                              // The next byte is the high one : of ports 10-17
 static uint16_t word;                                                               // The one before it
-static bool waiting = false;                                                        // An address was written, for the next INTRUDE
-static uint32_t since;                                                              // The INTRUDEs done before that
+static bool waiting = false;                                                        // The address changed, so a word is to be fetched
+static uint32_t since;                                                              // by the first INTRUDE after this many
 static bool seenIn[256],seenOut[256];                                               // Ports with nothing there
 
 void PRTReset(void) {
@@ -72,6 +72,7 @@ static void _WriteDSP(int port,uint8_t data) {
     switch (port) {
         case 0: case 1:
             fdsp.intrudeData = word;fdsp.intrudeWrite = true;fdsp.intrudeStep = port == 1;
+            if (port == 1) { waiting = flare.dspRunning;since = fdsp.intrudes + 1; } // One stores it, the next fetches the new one [31]
             _Direct();
             break;
         case 2:
@@ -93,7 +94,7 @@ static void _WriteDSP(int port,uint8_t data) {
  *             taken, 2, the address has changed and the word there hasn't been fetched yet [32].
  */
 static uint8_t _DSPStatus(void) {
-    if (waiting && fdsp.intrudes != since) waiting = false;
+    if (waiting && (int32_t)(fdsp.intrudes - since) > 0) waiting = false;
     return (second[0] || second[1] ? 1 : 0) | (fdsp.intrudeWrite ? 2 : 0) | (waiting ? 4 : 0) | (flare.dspRunning ? 8 : 0);
 }
 

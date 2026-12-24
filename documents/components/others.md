@@ -1,6 +1,6 @@
 # The other components
 
-Planned, phase 1. All from `/aux/claude/c128`, at `1ebde42`.
+All from `/aux/claude/c128`, at `1ebde42`.
 
 | | |
 | --- | --- |
@@ -9,4 +9,5 @@ Planned, phase 1. All from `/aux/claude/c128`, at `1ebde42`.
 | `usb`, `hid`, `keyboard` | USB, gamepads, mice and keys |
 | `sound` | Playing samples |
 | `storage` | The SD card, or a directory on the PC |
-| `network`, `control` | `control.py`'s link |
+| `network` | Ethernet |
+| `control` | `control.py`'s link. Not copied yet : phase 2 |

@@ -10,21 +10,23 @@ An emulator of the Flare One : a Z80, a blitter, a DSP and a direct colour video
 
 ## Where it is now
 
-**Only the documents are written.** There is no code, and no git repository yet.
+**Phase 1 is done, but for what `plans.md` says.** There are the framework, the Z80 in its 1MB of memory, and the DSP, with tests. It is fast enough, with the DSP on core 0. There is no machine yet, so no ROM has been run.
 
 ## What to do next
 
-Phase 1 in `plans.md` : the framework, the Z80, and whether the board can run the DSP.
+Phase 2 in `plans.md` : the ports, the frame loop and interrupts, so the ROM starts. `control` was left behind in `c128`, as it is mostly about its chips, and is wanted now.
 
 ## What was checked, and what wasn't
 
 - The guide was read through, and `hardware.md` made from it, with the demo's source, the ROMs' bytes and Slipstream's source for what it leaves out.
 - `software/` and the guide are the same as those in `old/flare`.
-- **Nothing has been run** : not the ROMs, the demo, the assembler or Slipstream.
-- **Every speed is arithmetic**, but for `c128`'s own measurements.
+- **None of the Flare One's programs have been run** : not the ROMs, the demo, the assembler or Slipstream.
+- **The DSP is tested only against the guide**, by a model made from it. So a mistake in the guide, or in reading it, is in both.
 
 ## Working rules
 
+- **No turbo** (the owner, 24th December 2026).
+- **Keep going, and don't stop to ask** (the owner, 24th December 2026). Put issues in "Put off till later" in `plans.md`, with what was done meanwhile.
 - **Start again** (the owner, 24th December 2026). Copy nothing from `/aux/claude/old/flare`. Its `resources/` can be read, for Slipstream, MAME and the data sheets.
 - **The Z80 is the C128's** (the owner, 24th December 2026), not the Enterprise's : `/aux/claude/c128/source/components/z80`. Its instructions are made by `/aux/claude/spec-next/source/scripts/z80gen.py`.
 - Other code is copied only from `/aux/claude`, and noted in `plans.md`, "What is reused". Don't change the other projects.
@@ -33,7 +35,6 @@ Phase 1 in `plans.md` : the framework, the Z80, and whether the board can run th
 
 These are `c128`'s rules, taken to be wanted here too :
 
-- Keep going, and don't stop to ask. Put issues in "Put off till later" in `plans.md`, with what was done meanwhile.
 - Commit to the local repository at the end of each phase. Never push unless asked.
 - Every document is a `.md` file, in short plain sentences. If something the user can see changes, change its document.
 - Test what a change affects, not everything every time.
@@ -46,6 +47,7 @@ These are `c128`'s rules, taken to be wanted here too :
 - A `.FL1` file expects a ROM's interrupt routine at `40038`, which Slipstream puts there. The file is F1, then blocks which start C8 (load) or CA (run).
 - Slipstream says itself that its timing isn't right. Its INTRUDE instruction does nothing : the ports write the DSP's data at once.
 - `c128`'s `vic2e` is GPL. Don't take from it.
+- The DSP's names start `FDSP`, as `DSP` is the display.
 - The board is `/dev/ttyACM0`, and is shared with the other projects : it has whichever was uploaded last.
 - **The board's SD card has the owner's files.** This project's directory there is `/flare`. Touch nothing else.
 - `control.py` uses a TCP port on the PC. Two emulators at once, and the second silently talks to the first.

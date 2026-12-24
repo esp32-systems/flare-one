@@ -1,10 +1,10 @@
 # components/flare : the machine
 
-Planned, phases 2, 5 and 7.
+Only `flare_memory.c` is written. The rest is planned, for phases 2, 5 and 7.
 
 | File | |
 | --- | --- |
-| `flare_memory.c` | 1MB, the four banks, and the Z80 itself (built in here so memory is quick) |
+| `flare_memory.c` | 1MB, the four banks, and the Z80 itself (built in here so memory is quick). A write to ROM goes to a page which is never read |
 | `flare_ports.c` | Which chip each port belongs to |
 | `flare_run.c` | A line and a frame of time, and the right speed |
 | `flare_keyboard.c` | Keys to a PC keyboard's codes, the joystick, and typing by itself |

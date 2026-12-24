@@ -1,6 +1,6 @@
 # Limits, and what was measured
 
-What it doesn't do, what will differ, and how fast it is. **As planned on 24th December 2026 : there is no code yet.**
+What it doesn't do, what will differ, and how fast it is. **As planned on 24th December 2026 : only the Z80, the memory and the DSP are written.**
 
 ## What isn't planned
 
@@ -8,7 +8,7 @@ What it doesn't do, what will differ, and how fast it is. **As planned on 24th D
 - Frame grabbing. Genlock shows a plain colour or a picture, not video.
 - The UARTs and MIDI going anywhere. They answer as if nothing is plugged in.
 - An interlaced picture, made by changing the counters.
-- Bell-Fruit's quiz machines, unless the owner wants them.
+- Bell-Fruit's quiz machines, which used the same chips (the owner).
 
 ## Where it will differ from a real one, on purpose
 
@@ -36,4 +36,21 @@ What this can be expected to be like. **None of it is from this emulator.**
 
 ## Phase 1 : is it fast enough?
 
-Not measured yet.
+**Yes.** Measured on the board on 24th December 2026, by `source/tests/sanity`. The display was on, but nothing was drawn and there was no sound or USB in use. All but the first two are stopped at every line, for 15,618 lines, which is a second. "Worst" is the slowest 16 lines, about a millisecond.
+
+| | Core 0 | Worst |
+| --- | --- | --- |
+| Z80 flat out, ordinary code | 87MHz | |
+| Z80 flat out, 720K of code with no loops | 76MHz | |
+| Z80, ordinary code | 7.8% | 18% |
+| Z80, 720K of code | 8.6% | 16% |
+| Blitter, a plain loop | 27.1% | 29% |
+| DSP, eight voices | 26.8% | 29% |
+| DSP, with DMA | 26.2% | 27% |
+| Z80 and DSP | 33.6% | 44% |
+| Z80, 720K of code, and DSP with DMA | 34.9% | 42% |
+| **Blitter and DSP with DMA** | **53.9%** | 56% |
+
+- The board's results are the same as the PC's : sums of all the RAM, after the same number of lines.
+- **The blitter was only something like the real one.** Lines, hi-res and look-up may be slower. Phase 4 measures it again.
+- Copying each line for core 1, the ports and the disks aren't in these figures.

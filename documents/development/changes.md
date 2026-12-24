@@ -4,6 +4,7 @@ What has changed, newest first.
 
 ## 24th December 2026
 
+- **The board's 50Hz display is steadier.** Its lines are now a whole number of the DSI link's clocks, and it is 50.04Hz. The owner saw it glitch now and then before, and says that it is better.
 - After writing to the DSP by port 11h, the status is busy until the next word has been fetched. A program that read it straight afterwards had its own word back. There is a test for it.
 - **All the phases are done.** The ROM, CP/M and its programs, and the Hitchhikers demo run on the board and the PC, and do the same on both.
 - The machine : ports, interrupts, keyboard, joystick, disks, sound, `.FL1` files, the menu, settings, and `control.py`.

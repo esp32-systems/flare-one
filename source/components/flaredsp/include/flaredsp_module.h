@@ -43,6 +43,7 @@ typedef struct {
     bool        intrudeStep;                                                        // Add 1 to the address afterwards
     uint32_t    total;                                                              // Instructions run
     uint32_t    outputs;                                                            // Values sent to the DAC, ever
+    uint32_t    dmas,intrudes;                                                      // How many of each, ever
 } FDSPSTATE;
 
 extern FDSPSTATE fdsp;

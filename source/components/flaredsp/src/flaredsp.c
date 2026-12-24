@@ -103,6 +103,7 @@ int KEEPINRAM(FDSPExecute)(int instructions) {
  *             time here.
  */
 static inline void _DMA(void) {
+    fdsp.dmas++;
     const uint32_t a = ((uint32_t)fdsp.dma1 << 16) | (fdsp.dma0 & 0xFFFE);
     if (fdsp.dmaWrites) {
         uint8_t *p = flareMemory.write[a >> 14] + (a & 0x3FFF);
@@ -117,6 +118,7 @@ static inline void _DMA(void) {
  * @brief      A word to or from the Z80's port [31]. To the DSP only if the Z80 has just written one.
  */
 static inline void _Intrude(void) {
+    fdsp.intrudes++;
     uint16_t *p = fdspData + (fdsp.intrudeAddress & ADDRESS_MASK);
     if (fdsp.intrudeWrite) {
         *p = fdsp.intrudeData;

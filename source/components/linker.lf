@@ -28,3 +28,5 @@ entries:
     z80 (noflash_data)
     flaredsp (noflash_data)
     flare_memory (noflash_data)
+    flareblit (noflash_data)
+    flarevideo (noflash_data)

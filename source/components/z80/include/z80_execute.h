@@ -568,13 +568,14 @@ INLINE int _Z80Interrupt(Z80LOCAL *s) {
     z80.iff1 = z80.iff2 = false;
     s->r++;
     uint8_t vector = Z80_ACKNOWLEDGE();
+    if (z80.im == 0 && vector == 0x00) return TS(6,1);                              // The bus has a NOP
     PUSH(PC);
     if (z80.im == 2) {
         uint16_t pc = READ16((z80.i << 8) | vector);
         JUMP(pc);WZ = pc;
         return TS(19,4);
     }
-    JUMP(0x38);WZ = 0x38;                                                           // IM 1, and IM 0 : the bus is $FF, RST 38
+    JUMP(0x38);WZ = 0x38;                                                           // IM 1, and IM 0 : the bus is $FF, RST 38 (nothing else is done)
     return TS(13,2);
 }
 

@@ -15,7 +15,7 @@
 #
 # *******************************************************************************************
 
-set(LIBRARY_PARTS common display usb keyboard hid sound storage network z80 flare flaredsp)
+set(LIBRARY_PARTS common display usb keyboard hid sound storage network control z80 flare flarevideo flareblit flaredsp wd1770)
 
 set(LIBRARY_SOURCES "")
 set(LIBRARY_INCLUDES include)

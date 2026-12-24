@@ -51,7 +51,7 @@ add_compile_options(-Wall -Wno-unused-variable -Wno-unused-function -Werror -Wno
 include_directories(include)
 set(LIBDIR ${ROOTDIR}/components)
 include_directories(${LIBDIR}/include)
-foreach(part common display usb keyboard hid sound storage network z80 flare flaredsp)
+foreach(part common display usb keyboard hid sound storage network control z80 flare flarevideo flareblit flaredsp wd1770)
     include_directories(${LIBDIR}/${part}/include)
 endforeach()
 
@@ -95,6 +95,10 @@ file(GLOB_RECURSE SHARED_LIB
     "${LIBDIR}/hid/src/*.c"
     "${LIBDIR}/z80/src/*.c"
     "${LIBDIR}/flaredsp/src/*.c"
+    "${LIBDIR}/flarevideo/src/*.c"
+    "${LIBDIR}/flareblit/src/*.c"
+    "${LIBDIR}/wd1770/src/*.c"
+    "${LIBDIR}/control/src/*.c"
     "${LIBDIR}/flare/src/*.c"
     "${LIBDIR}/network/src/network.c")
 if (CPU_DEBUGGER)

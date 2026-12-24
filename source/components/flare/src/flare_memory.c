@@ -101,11 +101,15 @@ static void KEEPINRAM(_Out)(uint16_t p,uint8_t d) {
 #define Z80_IM()        {}
 #define Z80_RETN()      {}
 #define Z80_RETI()      {}
-#define Z80_ACKNOWLEDGE() (0xFF)
+#define Z80_ACKNOWLEDGE() (0x00)                                                    // In IM 0 a NOP, or the ROM can't start (hardware.md)
 #define Z80_PAGE_SHIFT  (14)
 #define Z80_PAGES(p)    ((const uint8_t *)flareMemory.bankRead[p])
 #define Z80_TRAPS       (0)
-#ifndef CPU_DEBUGGER                                                                // (Else Z80Execute() is the debugger's.)
+#ifndef CPU_DEBUGGER
 #define Z80_NAME        Z80Execute
 #endif
 #include "z80_execute.h"
+#ifdef CPU_DEBUGGER
+#include "z80_debugger.h"
+int KEEPINRAM(Z80Execute)(int cycles) { return DBGExecute(cycles); }                // It runs Z80ExecuteInstructions().
+#endif

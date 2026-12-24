@@ -26,8 +26,6 @@
 
 #include "flare.h"
 #include "flare_machine.h"
-#include "flareblit_module.h"
-#include "flaredsp_module.h"
 #include "wd1770_module.h"
 #include "control_module.h"
 #include "input.h"
@@ -157,18 +155,14 @@ static uint8_t _Peek(uint16_t a) { return MEMRead((flareMemory.bank[a >> 14] << 
 static uint8_t _ReadPage(int page,uint16_t a) { return flareMemory.read[page][a & 0x3FFF]; }
 
 /**
- * @brief      The machine's own part of the debugger's screen.
+ * @brief      The machine's own part of the debugger's screen : the banks, then the beam, and who is interrupting, the
+ *             video or the keyboard.
  */
 static void _Information(int line,char *buffer) {
     const uint8_t *b = flareMemory.bank;
-    switch (line) {
-        case 0: sprintf(buffer,"BANKS %02X %02X %02X %02X",b[0],b[1],b[2],b[3]);break;
-        case 1: sprintf(buffer,"BEAM  %3d,%3d",FLAREBeamX(),flare.line);break;
-        case 2: sprintf(buffer,"INT   %s%s%s",flare.interrupt ? "" : "none",fvid.pending ? "video " : "",KEYInterrupts() ? "key" : "");break;
-        case 3: sprintf(buffer,"BLIT  %s %05X",blt.running ? "on " : "off",(unsigned)(blt.destination >> 1));break;
-        case 4: sprintf(buffer,"DSP   %s %03X",flare.dspRunning ? "on " : "off",fdsp.pc);break;
-        default: buffer[0] = '\0';break;
-    }
+    if (line == 0) sprintf(buffer,"BANKS %02X %02X %02X %02X",b[0],b[1],b[2],b[3]);
+    else if (line == 1) sprintf(buffer,"BEAM %3d,%3d %s%s",FLAREBeamX(),flare.line,fvid.pending ? "V" : "-",KEYInterrupts() ? "K" : "-");
+    else buffer[0] = '\0';
 }
 #endif
 

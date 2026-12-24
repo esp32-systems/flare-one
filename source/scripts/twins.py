@@ -11,24 +11,33 @@
 # *******************************************************************************************
 #
 #       python3 twins.py <program.fl1> [<frames>]
+#       python3 twins.py -cpm <command> [<frames>]
 #
 #       The board must be running the emulator, and the PC's version too, with -control. An .FL1 program is run
 #       from the same start on both, for the same number of frames (3000), at once. Then the memory, the DSP's
-#       data, the Z80, the chips and the picture should be the same.
+#       data, the Z80, the chips and the picture should be the same. With -cpm, CP/M is started from the disk in
+#       drive A, which should be the same on both, and the command typed.
 #
 import hashlib,sys,threading
 import control
+
+READY = 100                                                                     # Frames until the ROM wants a key
 
 def Do(port,program,frames,results):
     link = control.Link(port)
     try:
         link.Command("PAUSE")
-        parts,start = control.ProgramParts(program)
-        for page in (8,12,16,36): link.Command("FILL","{0:X}".format(page << 14),"10000")
-        link.Command("START","{0:X}".format(start))
-        for address,data in parts: control.WriteMemory(link,address,data,"MPOKE")
+        link.Command("CLEAR")
         speed = link.Command("SPEED")
         link.Command("SPEED","0")
+        if isinstance(program,str):
+            link.Command("RUN","{0:X}".format(READY))
+            control.WaitFrames(link,60)
+            link.Command("TYPE",("\n" + "\x1F" * 5 + program + "\n").encode().hex())
+        else:
+            parts,start = control.ProgramParts(program)
+            link.Command("START","{0:X}".format(start))
+            for address,data in parts: control.WriteMemory(link,address,data,"MPOKE")
         link.Command("RUN","{0:X}".format(frames))
         control.WaitFrames(link,600)
         link.Command("SPEED",speed)
@@ -42,8 +51,11 @@ def Do(port,program,frames,results):
         try: link.Command("RESUME")
         finally: link.Close()
 
-if len(sys.argv) not in (2,3): sys.exit("python3 twins.py <program.fl1> [<frames>]")
-program,frames = open(sys.argv[1],"rb").read(),int(sys.argv[2]) if len(sys.argv) > 2 else 3000
+words = sys.argv[1:]
+isCPM = words[:1] == [ "-cpm" ]
+if isCPM: words.pop(0)
+if len(words) not in (1,2): sys.exit("python3 twins.py <program.fl1> | -cpm <command>  [<frames>]")
+program,frames = words[0] if isCPM else open(words[0],"rb").read(),int(words[1]) if len(words) > 1 else 3000
 both = [ {},{} ]
 threads = [ threading.Thread(target = Do,args = (port,program,frames,both[i])) for i,port in enumerate((control.DEFAULT_PORT,control.RUNTIME_PORT)) ]
 for t in threads: t.start()

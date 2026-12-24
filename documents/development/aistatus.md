@@ -10,7 +10,7 @@ An emulator of the Flare One : a Z80, a blitter, a DSP and a direct colour video
 
 ## Where it is now
 
-**Phase 1 is done, but for what `plans.md` says.** There are the framework, the Z80 in its 1MB of memory, and the DSP, with tests. It is fast enough, with the DSP on core 0. There is no machine yet, so no ROM has been run.
+**Phase 1 is done.** There are the framework, the Z80 in its 1MB of memory, and the DSP, with tests. It is fast enough, with the DSP on core 0. There is no machine yet, so no ROM has been run.
 
 ## What to do next
 

@@ -1,6 +1,6 @@
 # Plan : Flare One emulator, SDL3 and ESP32-P4-PC
 
-**Status : written 24th December 2026. Phase 1's tests are done : it is fast enough. Phase 2 is next.** The owner said to keep going without stopping to ask. Issues are put off, in "Put off till later", at the end.
+**Status : written 24th December 2026. Phase 1 is done : it is fast enough. Phase 2 is next.** The owner said to keep going without stopping to ask. Issues are put off, in "Put off till later", at the end.
 
 An emulator of the Flare One (Flare Technology, 1988) : a Z80, a blitter, a DSP and a 256 colour video chip. It is a twin design, built around the structure of `/aux/claude/c128` : one set of component code, which runs in two places.
 
@@ -126,7 +126,7 @@ Each phase ends with it working on the PC and built for the board, and a commit 
 
 - [x] A local git repository, with a licence and `.gitignore`.
 - [x] The framework copied from `c128` and renamed. `testdisplay` on the PC.
-- [ ] `testdisplay` on the board.
+- [x] `testdisplay` on the board. (62 to 64 updates a second.)
 - [x] The C128's Z80, with waits for writes, and without the Z80N's instructions. (ZEXDOC and ZEXALL : 67 of 67 each. Waits : 7,164 tests, none wrong.)
 - [x] The Z80 flat out in a 1MB map in PSRAM : small loops, and code that misses the cache. (87 and 76MHz.)
 - [x] The DSP's 32 instructions, decoded as loaded, running a loop of multiplies and DMA. (1,058 tests, none wrong. 27% of core 0.)

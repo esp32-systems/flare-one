@@ -10,4 +10,4 @@ All from `/aux/claude/c128`, at `1ebde42`.
 | `sound` | Playing samples |
 | `storage` | The SD card, or a directory on the PC |
 | `network` | Ethernet |
-| `control` | `control.py`'s link. Not copied yet : phase 2 |
+| `control` | `control.py`'s link. Its commands are listed in `control.c` |

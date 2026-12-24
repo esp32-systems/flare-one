@@ -64,9 +64,11 @@ The Z80 sees four banks of 16K, each any of 64 pages. All are page 0 after a res
 | 28-2B | UART 2 (RS232, fixed) | As UART 1 |
 | 2C-2F | UART 3 (MIDI) | As UART 1 |
 | 30-33 | WD1770 : command, track, sector, data | Status, track, sector, data |
-| 40 | A video digitiser (demo) | |
-| 50-53 | A palette board : address, data, mask, read address (Slipstream) | |
-| C0 | The demo's moving chair (Slipstream) | |
+| 40 | A video digitiser (demo). Not done | |
+| 50-53 | The palette board : address, data, mask, read address | Data |
+| A0 | | The demo's controller : its buttons, 0 when pressed (demo) |
+| C0 | The demo's moving chair (Slipstream). Not done | |
+| E0 | 5 up and down, or 6 left and right | That one : 22 to 84, or 66 to 174 (demo) |
 
 DSP ports of 16 bits are used twice, low byte first.
 
@@ -82,15 +84,20 @@ DSP ports of 16 bits are used twice, low byte first.
 
 ## Interrupts [10]
 
-All use the Z80's one line, and each holds it until it is dealt with. The ROM uses mode 1 (ROM). The video's comes 2 clocks into its line [22]. **While the line is active the blitter stops, even if the Z80 has interrupts off.**
+All use the Z80's one line, and each holds it until it is dealt with. The ROM uses mode 1 (ROM).
+
+**In mode 0 the bus has to be a NOP.** The ROM turns interrupts on too soon, at "Press any key", in mode 0 and with its interrupt routine not yet in RAM. It only looks at the keyboard itself if interrupts are off. With a NOP, the first one turns them off and does nothing else, and it works. With FFh, which is RST 38, it never sees a key. Nobody knows what a real one's bus had.
+
+ The video's comes 2 clocks into its line [22]. **While the line is active the blitter stops, even if the Z80 has interrupts off.**
 
 ## Video [18-25]
 
-- A screen is 64K, in the order it is drawn, 256 bytes a line. Scrolling is an address, which wraps in the 64K.
+- A screen is 64K, in the order it is drawn, 256 bytes a line. Scrolling is an address. The line it starts on wraps in the 64K, but a line is read in one go, so sideways it wraps in its own 256 bytes.
 - **Lo-res** : a byte is a pixel, `RRRGGGBB`. In 7 bits it is `-RRGGGBB`, and in 6 `--RRGGBB`. Two bits of red or green are levels 0, 2, 4 and 7.
-- **Hi-res** : a byte is two pixels, **the low half first**, `IRGB`. Magenta (`x101`) and yellow (`x110`) are the palette registers' colours. With brightness, those are only `0101` and `0110`.
+- **Hi-res** : a byte is two pixels, **the low half first**, `IRGB`. Magenta (`x101`) and yellow (`x110`) are the palette registers' colours. With brightness, those are only `0101` and `0110`. The level of a colour is 2 for brightness alone, 5 for the colour alone, and 7 for both. In 3 bits it is 0 or 7.
 - **Mixed** : bit 7 set makes that byte two hi-res pixels.
 - **Colour hold** : the transparent colour becomes the last one that wasn't, starting from the border. It is done last.
+- **The palette board** changes the 8 bit colour that comes out, to one of 6 bits each of red, green and blue. So hi-res colours are looked up after they have become 8 bits. The demo's file agrees : its text is colours Ch and Dh, which are E8h and EAh as 8 bits, and those two are the ones that were changed by hand in it. Slipstream looks up 0Ch and 0Dh, so has purple text, not blue.
 
 ## The blitter [35-65]
 
@@ -142,7 +149,30 @@ An instruction is 5 bits of code and 11 of address. All numbers are two's comple
 - **A jump** : the instruction after it is done first.
 - **OFFSET** : the address of the instruction after it is the data that the instruction before it used [31].
 - **INTRUDE** : a word is moved to or from the Z80's port. Into the DSP only if the Z80 has just written one [31].
-- A program is loaded with the DSP stopped, and is run as it loads, so data is loaded afterwards [32].
+- A program is loaded with the DSP stopped. The guide says it is run as it loads [32]. That isn't done, and the demo doesn't mind.
+- **The data port with the DSP stopped** goes straight to its memory (demo). Running, it waits for an INTRUDE. In the status, bit 0 is that half a word has been sent, 1 that a written one is waiting, 2 that the address was changed and that word hasn't been fetched. The guide only says "busy".
+
+## The keyboard
+
+An IBM PC XT's, scan code set 1, so no E0 codes. Each byte's **bits are the other way round** (ROM), so bit 0 is 1 when a key is let go. After one, its reset bit is written, and then the next can come. To reset it, the ROM holds the clock low for 20ms, and waits for its AAh.
+
+**The ROM replaces CP/M's line input** (function 10) with its own, which doesn't look at the letter CP/M keeps when it checks for Control-S. So one typed while a disk is being looked at is lost, and turns up later. That is the ROM's, not a mistake here.
+
+## The disks
+
+Two drives, chosen by port 22h : 02h the first, 04h the second, 08h side 1. Ready is bit 5, and **0 is ready**. The ROM waits for ever if it isn't. 80 tracks, 2 sides, 9 sectors of 512 bytes, numbered from 1 on both sides. In a file, a track's side 0 is followed by its side 1. Drives C and up are a hard disk at 50h (ROM), where the palette board is, and aren't done.
+
+## .FL1 files
+
+Bytes F1, C8 or CA, and words after them, low byte first.
+
+| | |
+| --- | --- |
+| F1 | It is for the Flare One (Slipstream) |
+| C8, segment, offset, unknown, size, data | Load it at segment x 16 + offset |
+| CA, segment, offset | Start there |
+
+The program expects banks 10h to 13h, mode 1, the stack at 03FCh, and an interrupt routine at `40038` : `F3 F5 DB 07 F1 FB ED 4D` (Slipstream).
 
 ## Where the guide is wrong, or says nothing
 
@@ -150,14 +180,16 @@ An instruction is 5 bits of code and 11 of address. All numbers are two's comple
 | --- | --- |
 | Yellow, page 20 | `x110`, not `x011` as printed. Corrected by hand, and Slipstream agrees |
 | Loop types, page 45 | 0 and 2 are printed the wrong way round. Corrected by hand, and page 59 agrees |
-| Loop type 3 | Page 46 says it goes on as type 0, page 59 that it only writes. **Page 59 is followed**, to be checked with characters |
+| Loop type 3 | Page 46 says it goes on as type 0, page 59 that it only writes. **Page 59 is followed**, and the ROM's and demo's characters are right |
 | Planes, pages 39 and 62 | One is described from the source's side, the other from the destination's. Page 62 is followed |
 | Lines, page 54 | A loop type 1 reads the point drawn on, not the source |
-| **The DAC** | Codes 19 to 1B seem not to work. The demo uses 18, then the next instruction says where : 09 left, 1E right, 1C neither. (Demo for the codes, Slipstream for left and right) |
+| **The DAC** | Codes 19 to 1B seem not to work. The demo uses 18, then the next instruction says where : 09 left, 1E right, 1C neither. (Demo for the codes, Slipstream for left and right.) **8000h is the middle**, as the demo sends that for silence |
 | **The DMA's direction** | Not in the guide. The last use of DMD decides : read it, and the DMA reads ; write it, and it writes (demo, and Slipstream) |
 | The multiplier | How it overflows, and what is read too soon, isn't said |
-| The borrow | Whether SUB sets carry for a borrow, or for none, isn't clear. To be found from the 3D |
+| The borrow | Whether SUB sets carry for a borrow, or for none, isn't clear. For a borrow is right : the demo's 3D and samples work |
 | The WD1770's lines | Nothing says it can interrupt. Taken as polled |
+| The blitter's idle cycles | "One or more" for an outer loop, or a write not done [8]. 2 clocks are used, a guess |
+| Mute, port 22h bit 0 | Which way isn't said. The demo writes 0 and has sound, so 1 is mute |
 | Bytes read at reserved ports | Not said. FFh is used |
 
 ## The board

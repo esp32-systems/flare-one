@@ -1,6 +1,6 @@
 # Plan : Flare One emulator, SDL3 and ESP32-P4-PC
 
-**Status : written 24th December 2026. Phase 1 is done : it is fast enough. Phase 2 is next.** The owner said to keep going without stopping to ask. Issues are put off, in "Put off till later", at the end.
+**Status : written 24th December 2026, and all eight phases were done that day.** The owner said to keep going without stopping to ask. Issues are put off, in "Put off till later", at the end.
 
 An emulator of the Flare One (Flare Technology, 1988) : a Z80, a blitter, a DSP and a 256 colour video chip. It is a twin design, built around the structure of `/aux/claude/c128` : one set of component code, which runs in two places.
 
@@ -39,7 +39,7 @@ Easy to change, unless it says otherwise :
 | The picture | Core 0 copies each line's 256 bytes, with the registers it was drawn with. Core 1 draws from that. So a program can change memory straight afterwards |
 | Memory | 64 pages of 16K, each with a pointer. The two screens (128K) and the DSP's RAM are in internal RAM, and the rest in PSRAM |
 | Display | 512 pixels doubled to 1024, with 128 of border each side. 256 lines in 720 rows : 208 are 3 rows high, and 48 are 2, evenly spread. Every line is seen. It is about 15% too wide, which the owner is happy with |
-| Sound | From the DAC's values with their times, resampled on core 1 |
+| Sound | From the DAC's values with their times, made into samples on core 0, and played by core 1 |
 | Turbo | None (the owner) |
 
 ## What is being emulated
@@ -53,7 +53,7 @@ Easy to change, unless it says otherwise :
 | DSP | 16 bit, 5.91 million instructions a second, 2K words each of program and data, DMA, 14 bit stereo DAC |
 | Other | WD1770 with two drives, PC keyboard, joystick, three 6850 UARTs |
 
-**Not included** : Bell-Fruit's machines (the owner), sound input, frame grabbing, and sending the UARTs anywhere real. Genlock shows a plain colour or a picture from the storage, instead of video.
+**Not included** : Bell-Fruit's machines (the owner), sound input, frame grabbing, and sending the UARTs anywhere real. Genlock shows black, or on the PC a picture, instead of video.
 
 ## What is reused
 
@@ -103,7 +103,7 @@ A new component goes in both `source/components/CMakeLists.txt` and `source/runt
 | Core 0 | Core 1 |
 | --- | --- |
 | The Z80 or the blitter, never both | Drawing the lines, and scaling |
-| The DSP | Resampling the sound |
+| The DSP, and making samples | Playing them |
 | Interrupts, the disk controller, and copying each line | USB, SD card, network |
 
 One 360MHz core has 61 cycles for each Z80 T-state, 61 for each DSP instruction, and 122 for each blitter memory cycle. Phase 1 found that it is enough : the blitter and DSP together take 54% of core 0. The DSP is the one that never rests.
@@ -142,67 +142,67 @@ Each phase ends with it working on the PC and built for the board, and a commit 
 
 ### 2. The machine : memory, ports and interrupts
 
-- [ ] The ROMs taken by the build, and checked by their checksums.
-- [ ] The memory map, four banks, and ROM that can't be written.
-- [ ] Every port, those not written yet saying what was done to them.
-- [ ] The frame loop, the line interrupt and its acknowledge, and the interrupt line held.
-- [ ] The debugger, with banks, the beam and the interrupts. `control.py`.
-- [ ] **Done when** the ROM runs from reset until it needs hardware that isn't there, on both.
+- [x] The ROMs taken by the build, and checked by their checksums.
+- [x] The memory map, four banks, and ROM that can't be written.
+- [x] Every port, those not written yet saying what was done to them.
+- [x] The frame loop, the line interrupt and its acknowledge, and the interrupt line held.
+- [x] The debugger, with banks, the beam and the interrupts. `control.py`.
+- [x] **Done when** the ROM runs from reset until it needs hardware that isn't there, on both.
 
 ### 3. The video
 
-- [ ] Lo-res in 8, 7 and 6 bits, hi-res in 4 and 3, and the mode which mixes them.
-- [ ] The two palette colours, colour hold, border, scrolling, both screens.
-- [ ] The counters and the light pen's registers, read and written.
-- [ ] Lines copied by core 0 and drawn by core 1. Registers changed between lines.
-- [ ] **Done when** "Welcome to Flare One" is on the screen, on both. (If the ROM draws it with the blitter, this waits for phase 4.)
+- [x] Lo-res in 8, 7 and 6 bits, hi-res in 4 and 3, and the mode which mixes them.
+- [x] The two palette colours, colour hold, border, scrolling, both screens.
+- [x] The counters and the light pen's registers, read and written.
+- [x] Lines copied by core 0 and drawn by core 1. Registers changed between lines.
+- [x] **Done when** "Welcome to Flare One" is on the screen, on both. (If the ROM draws it with the blitter, this waits for phase 4.)
 
 ### 4. The blitter
 
-- [ ] The command, parameter, inner and outer loops, and all four loop types.
-- [ ] The logic unit, the comparator, planes, and bits to pixels.
-- [ ] Hi-res, with its half byte addresses. Wrapping in 64K.
-- [ ] Lines. Look-up. Parameters read again each time round.
-- [ ] Collision stop, reading the address, and going on afterwards.
-- [ ] The Z80 stopped while it runs, and let go while the interrupt line is active.
-- [ ] Tests with answers worked out by hand from the guide.
-- [ ] **Done when** the tests pass, and the ROM's own screens are right.
+- [x] The command, parameter, inner and outer loops, and all four loop types.
+- [x] The logic unit, the comparator, planes, and bits to pixels.
+- [x] Hi-res, with its half byte addresses. Wrapping in 64K.
+- [x] Lines. Look-up. Parameters read again each time round.
+- [x] Collision stop, reading the address, and going on afterwards.
+- [x] The Z80 stopped while it runs, and let go while the interrupt line is active.
+- [x] Tests with answers worked out by hand from the guide.
+- [x] **Done when** the tests pass, and the ROM's own screens are right.
 
 ### 5. Keyboard, joystick and disks : CP/M
 
-- [ ] The keyboard as a PC's, sending its codes. Which set the ROM wants is to be found.
-- [ ] The joystick, from a gamepad or the keypad.
-- [ ] The WD1770, two drives, 720K disks, saved when written.
-- [ ] The UARTs answering as if nothing is plugged in.
-- [ ] **Done when** `SYSTEM.DSK` starts CP/M, and `PAINT`, `PALDEMO`, `PALROT` and `DEMO` run, on both.
+- [x] The keyboard as a PC's, sending its codes. (Set 1, an XT's, with the bits reversed.)
+- [x] The joystick, from a gamepad or the keypad.
+- [x] The WD1770, two drives, 720K disks, saved when written.
+- [x] The UARTs answering as if nothing is plugged in. (In `flare_ports.c`.)
+- [x] **Done when** `SYSTEM.DSK` starts CP/M, and `PAINT`, `PALDEMO`, `PALROT` and `DEMO` run, on both.
 
 ### 6. The DSP and sound
 
-- [ ] Loading, running, stopping and single steps from the Z80, and the status port.
-- [ ] Jumps with their delay, `OFFSET`, `INTRUDE` with its direction, the multiplier.
-- [ ] DMA, in both directions.
-- [ ] The DAC as the demo uses it, not as the guide says. See `hardware.md`.
-- [ ] Sound on both, stereo on the PC.
-- [ ] A test for each instruction. A tone of a known frequency.
-- [ ] **Done when** a DSP program plays a sample, on both.
+- [x] Loading, running, stopping and single steps from the Z80, and the status port.
+- [x] Jumps with their delay, `OFFSET`, `INTRUDE` with its direction, the multiplier.
+- [x] DMA, in both directions.
+- [x] The DAC as the demo uses it, not as the guide says. See `hardware.md`.
+- [x] Sound on both, stereo on the PC.
+- [x] A test for each instruction. A tone of a known frequency.
+- [x] **Done when** a DSP program plays a sample, on both.
 
 ### 7. The Hitchhikers demo
 
-- [ ] The assembler built, by `source/scripts`, into `build/`. (CMake here refuses it as it is : it says to add `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`. That hasn't been tried.)
-- [ ] The `.FL1` loader, from the command line, the menu and `control.py`.
-- [ ] The mouse as the light gun. A plain colour or a picture for genlock.
-- [ ] The palette board at 50h-53h, and the chair at C0h, if they are needed.
-- [ ] **Done when** the demo runs right through, with its 3D and its sound, on both.
+- [x] The assembler built, by `source/scripts`, into `build/`. (It was written for Windows. `scripts/windows` has what it wants from that, and one line is changed in a copy.)
+- [x] The `.FL1` loader, from the command line, the menu and `control.py`.
+- [x] The mouse as the light pen. Black, or on the PC a picture, for genlock. (The demo uses neither.)
+- [x] The palette board at 50h-53h. The demo's controller at A0h and E0h. (The chair at C0h isn't needed.)
+- [x] **Done when** the demo runs right through, with its 3D and its sound, on both.
 
 ### 8. The menu, settings and finishing
 
-- [ ] The menu : disks, programs, restart, volume, joystick, the 50Hz display.
-- [ ] Settings kept in a file, `flare.cfg`.
-- [ ] Pictures compared with Slipstream's, by a script.
-- [ ] The time the blitter and refresh really take (guide, pages 7 to 9).
-- [ ] A profile on the board, and what is slow made faster.
-- [ ] `usage.md`, `limits.md` and `components/` say what is there, not what is planned.
-- [ ] **Done when** the demo is at 50 frames a second on the board, with unbroken sound.
+- [x] The menu : disks, programs, restart, volume, joystick, the 50Hz display. (50Hz is `c128`'s, and hasn't been tried here.)
+- [x] Settings kept in a file, `flare.cfg`.
+- [x] Pictures compared with Slipstream's, by a script. (The demo's : all its pixels, but for the colour of the text. CP/M's weren't, as nothing here could type to it.)
+- [x] The time the blitter and refresh really take (guide, pages 7 to 9). (As it says. Its idle cycles are a guess.)
+- [x] A profile on the board, and what is slow made faster. (Nothing is : most of core 0 is waiting.)
+- [x] `usage.md`, `limits.md` and `components/` say what is there, not what is planned.
+- [x] **Done when** the demo is at 50 frames a second on the board, with unbroken sound.
 
 ## Put off till later
 

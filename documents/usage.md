@@ -2,8 +2,6 @@
 
 A Flare One with 1MB and two disk drives, on the Olimex ESP32-P4-PC board or on a PC.
 
-**Nothing here works yet.** This is how it is planned to be, and will be put right as each part is written.
-
 ## Building it
 
 In `source/flare` :
@@ -13,25 +11,38 @@ In `source/flare` :
 | `make emulator` | The PC version, `build/flare` |
 | `make upload` | Build it for the board, and send it |
 
-The ROMs come from `software/flareone/roms` (`ROMSOURCE` in the Makefile).
+The ROMs come from `software/flareone/roms` (`ROMSOURCE` in the Makefile), and are checked.
+
+`python3 source/scripts/buildfl1.py` makes the Hitchhikers demo, as `build/hitch.fl1`. It needs cmake, flex and bison.
+
+## Starting
+
+Press a key at the welcome screen, and CP/M starts from the first drive. `DIR` lists the disk. `PAINT`, `PALDEMO` and `PALROT` are on `SYSTEM.DSK`. (`DEMO` wants a disk of samples, which nobody has.)
+
+A letter typed while a disk is being looked at is lost. The real one's ROM does that.
 
 ## The PC version
 
-`build/flare -storage <directory> [options]`. The directory is its disk : everything given to `-a`, `-b` and the menu is inside it.
+`build/flare -storage <directory> [options]`. The directory is its SD card : everything given to `-a`, `-b` and the menu is inside it.
 
 | Option | |
 | --- | --- |
 | `-a <file>` `-b <file>` | The disk in each drive : 720K, `.dsk` |
 | `-load <file>` | A `.FL1` program on the PC : loaded and run |
-| `-genlock <file>` | A picture to be behind the Flare One's |
-| `-type <text>` | Type this once it is ready. `\n` is RETURN |
+| `-genlock <file>` | A picture on the PC to be behind the Flare One's : a PPM file, 256 x 256 |
+| `-keypad` | The numeric keypad is the joystick |
+| `-type <text>` | Type this once it is ready. `\n` is RETURN, and `\w` waits a second |
 | `-speed <n>` | 1 to 16 times, or 0 for flat out |
-| `-frames <n>` `-screenshot <file>` `-dump <file>` | Run this many frames, then save the picture or the memory, and close |
+| `-frames <n>` | Run this many frames, then close |
+| `-screenshot <file>` `-dump <file>` | Save the picture (PPM), or the 1MB, when it closes |
+| `-sound <file>` | Save the sound (WAV), with `-frames` |
 | `-debug` | Start stopped, in the debugger |
+| `-headless` | No window or sound |
+| `-control` | Let `control.py` control it |
 
 ## The board
 
-Put disks and programs on the SD card, in `/flare`. One called `system.dsk` there goes in the first drive by itself, if nothing else is in it.
+Put disks and programs on the SD card, in `/flare`. One called `system.dsk` there goes in the first drive by itself, if nothing else is in it. **After saving, wait a second before turning it off.**
 
 ## Keys that aren't the Flare One's
 
@@ -43,6 +54,27 @@ Put disks and programs on the SD card, in `/flare`. One called `system.dsk` ther
 
 All the others are the Flare One's own, as it uses a PC's keyboard.
 
-## Joystick and light gun
+## The menu
 
-The first gamepad is the joystick, or the numeric keypad if there isn't one. The mouse is the light pen or gun.
+The arrows move and change, RETURN chooses, and ESC goes back.
+
+| | |
+| --- | --- |
+| Restart | The reset button. The memory is kept |
+| Drive A, Drive B | A disk, 720K |
+| Run a program | A `.FL1` file, such as the demo |
+| Keypad | The keys, or the joystick : 8 4 6 2, and 0 or 5 to fire |
+| Speed, Volume | |
+| Display | The board's, 60Hz or 50Hz. 50Hz is smoother, if the monitor can. It goes back by itself if you don't say that you can see it |
+
+What is changed is kept in `flare.cfg`, in `/flare` on the board.
+
+## Joystick, mouse and light pen
+
+The first gamepad is the joystick, or the keypad if the menu says so. The mouse is the light pen, while its left button is held.
+
+In the Hitchhikers demo the mouse moves the hand, once it has said hello in all its languages, which takes most of a minute. Click on a flag or an arrow.
+
+## From a PC
+
+`python3 source/scripts/control.py` controls the board over its USB-C lead, or the PC version with `-r`. With nothing after it, it lists what it can do : copying files, changing disks, typing, running programs, looking at memory and the chips, and saving the picture.

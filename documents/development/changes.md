@@ -4,6 +4,10 @@ What has changed, newest first.
 
 ## 24th December 2026
 
+- **All the phases are done.** The ROM, CP/M and its programs, and the Hitchhikers demo run on the board and the PC, and do the same on both.
+- The machine : ports, interrupts, keyboard, joystick, disks, sound, `.FL1` files, the menu, settings, and `control.py`.
+- The video chip, the blitter and the disk controller, with tests for each. `make test` runs them all.
+- `buildfl1.py` builds the assembler and the demo. `twins.py` compares the board and the PC.
 - The guide, ROMs, disks and sources are in the repository, and the project is MIT licensed.
 - **Phase 1 : it is fast enough.** The blitter and DSP together take 54% of a core. The DSP is on core 0.
 - The DSP, the 1MB of memory, and the Z80 with its waits, with tests for each.

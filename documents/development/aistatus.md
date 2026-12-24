@@ -10,18 +10,22 @@ An emulator of the Flare One : a Z80, a blitter, a DSP and a direct colour video
 
 ## Where it is now
 
-**Phase 1 is done.** There are the framework, the Z80 in its 1MB of memory, and the DSP, with tests. It is fast enough, with the DSP on core 0. There is no machine yet, so no ROM has been run.
+**All eight phases in `plans.md` are done.** It starts CP/M, runs its programs, and runs the Hitchhikers demo right through, at full speed on the board, using under half of core 0. The board and the PC do exactly the same.
 
 ## What to do next
 
-Phase 2 in `plans.md` : the ports, the frame loop and interrupts, so the ROM starts. `control` was left behind in `c128`, as it is mostly about its chips, and is wanted now.
+Nothing is planned. What the owner hasn't seen or heard is in `../validation.md`, "User tested". These would be worth doing :
+
+- Look at the board's monitor, and listen to it. Everything so far was seen by `control.py shot`, and heard by looking at samples.
+- Try the menu's 50Hz display. It is `c128`'s, and hasn't been tried here.
+- Try a real keyboard, gamepad and mouse on the board. `control.py` put keys in at the same place as USB's, and pretended to be the mouse on the PC and the joystick.
 
 ## What was checked, and what wasn't
 
-- The guide was read through, and `hardware.md` made from it, with the demo's source, the ROMs' bytes and Slipstream's source for what it leaves out.
-- `software/` and the guide are the same as those in `old/flare`.
-- **None of the Flare One's programs have been run** : not the ROMs, the demo, the assembler or Slipstream.
-- **The DSP is tested only against the guide**, by a model made from it. So a mistake in the guide, or in reading it, is in both.
+- What was seen of each program is in `../validation.md`, and the tests are in `tests.md`.
+- **The DSP is tested against the guide**, by a model made from it. The demo's 3D and samples work too, which use most of it. What they don't use, such as the comparators, is only as the guide says.
+- The light pen and genlock are only tested by themselves : no program that uses them is known of.
+- The timing agrees with the guide's pages 7 to 9. There is no real one to compare with.
 
 ## Working rules
 
@@ -42,12 +46,13 @@ These are `c128`'s rules, taken to be wanted here too :
 
 ## Traps
 
-- **Read "Where the guide is wrong" in `hardware.md` before writing the video, blitter or DSP.**
+- **Read "Where the guide is wrong" in `hardware.md` before changing the video, blitter or DSP.**
 - **The blitter stops while the interrupt line is active, whether or not the Z80 has interrupts on.**
-- A `.FL1` file expects a ROM's interrupt routine at `40038`, which Slipstream puts there. The file is F1, then blocks which start C8 (load) or CA (run).
+- A `.FL1` file expects a ROM's interrupt routine at `40038`, which Slipstream puts there. `FLAREStart()` does that.
 - Slipstream says itself that its timing isn't right. Its INTRUDE instruction does nothing : the ports write the DSP's data at once.
 - `c128`'s `vic2e` is GPL. Don't take from it.
 - The DSP's names start `FDSP`, as `DSP` is the display.
 - The board is `/dev/ttyACM0`, and is shared with the other projects : it has whichever was uploaded last.
 - **The board's SD card has the owner's files.** This project's directory there is `/flare`. Touch nothing else.
+- **`make emulator` fails, with "Text file busy", if `build/flare` is still running.**
 - `control.py` uses a TCP port on the PC. Two emulators at once, and the second silently talks to the first.

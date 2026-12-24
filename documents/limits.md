@@ -1,11 +1,13 @@
 # Limits, and what was measured
 
-What it doesn't do, what will differ, and how fast it is. **As planned on 24th December 2026 : only the Z80, the memory and the DSP are written.**
+What it doesn't do, what will differ, and how fast it is. 
 
-## What isn't planned
+## What it doesn't do
 
 - Sound input, so the comparators always read 0.
-- Frame grabbing. Genlock shows a plain colour or a picture, not video.
+- Frame grabbing. Genlock shows black or, on the PC, a picture, not video.
+- The video digitiser at port 40h, the hard disk, and the demo's moving chair.
+- Reading a whole track of a disk.
 - The UARTs and MIDI going anywhere. They answer as if nothing is plugged in.
 - An interlaced picture, made by changing the counters.
 - Bell-Fruit's quiz machines, which used the same chips (the owner).
@@ -24,15 +26,21 @@ What it doesn't do, what will differ, and how fast it is. **As planned on 24th D
 
 There is no Flare One here to compare with. Parts of the DSP aren't in the guide, and are worked out from one demo. They are listed in `development/hardware.md`.
 
-## Measured before, in the other projects
+## How fast it is
 
-What this can be expected to be like. **None of it is from this emulator.**
+Measured on the board on 24th December 2026, by `control.py cores` and `bench`, with sound and the display on. All are 50 frames a second, every one drawn.
 
-| On the board | |
-| --- | --- |
-| `c128`'s Z80, which is used here, flat out | 65.0MHz |
-| The same, stopped at each line | 53.6MHz. 7% of core 0 at 4MHz |
-| `c128`, drawing 80 columns and all else on core 1 | 15% of it, in CP/M |
+| | Core 0 | Core 1, drawing |
+| --- | --- | --- |
+| The Hitchhikers demo, text and pictures | 44% | 6% |
+| The same, 3D | 23% | 13% |
+| CP/M | 18% | 4% |
+| `PAINT` | 15% | 4% |
+| A DSP program that never stops | 36% | 4% |
+
+- Flat out, the demo runs at 5.9 times real speed.
+- Sound takes 2% of core 1. It didn't break in 80 seconds of the demo.
+- 166K of the board's internal memory is free.
 
 ## Phase 1 : is it fast enough?
 
@@ -52,5 +60,5 @@ What this can be expected to be like. **None of it is from this emulator.**
 | **Blitter and DSP with DMA** | **53.9%** | 56% |
 
 - The board's results are the same as the PC's : sums of all the RAM, after the same number of lines.
-- **The blitter was only something like the real one.** Lines, hi-res and look-up may be slower. Phase 4 measures it again.
+- The blitter was only something like the real one. The figures above are with the real one.
 - Copying each line for core 1, the ports and the disks aren't in these figures.

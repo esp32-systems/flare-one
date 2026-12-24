@@ -37,7 +37,7 @@ Easy to change, unless it says otherwise :
 | **The DSP is on core 0** | It is run up to the Z80's clock at the end of each line, and before a port 10h-15h is used. So results are always the same, and its DMA can't race the Z80. Phase 1 measured it : 27% of core 0 |
 | The picture | Core 0 copies each line's 256 bytes, with the registers it was drawn with. Core 1 draws from that. So a program can change memory straight afterwards |
 | Memory | 64 pages of 16K, each with a pointer. The two screens (128K) and the DSP's RAM are in internal RAM, and the rest in PSRAM |
-| Display | 512 pixels doubled to 1024, with 128 of border each side. 256 lines in 720 rows : 208 are 3 rows high, and 48 are 2, evenly spread. Every line is seen |
+| Display | 512 pixels doubled to 1024, with 128 of border each side. 256 lines in 720 rows : 208 are 3 rows high, and 48 are 2, evenly spread. Every line is seen. It is about 15% too wide, which the owner is happy with |
 | Sound | From the DAC's values with their times, resampled on core 1 |
 | Turbo | None (the owner) |
 
@@ -207,7 +207,6 @@ Each phase ends with it working on the PC and built for the board, and a commit 
 
 Things that would have been a question. Each says what was done meanwhile.
 
-- **The display's shape.** 1024 x 720 is about 15% too wide for a real one's picture. It was chosen as each pixel is whole. A true shape, 896 x 720, could be in the menu.
 - **What to commit.** `software/` isn't free to publish, but for the assembler (MIT). It is left out of git until the owner says.
 - **The guide isn't committed**, as well as `software/`. It is Flare's copyright.
 - **Licence.** The Enterprise's is MIT. `c128` has no licence file, but only its `vic2e` was found to come from GPL code. MIT is assumed.

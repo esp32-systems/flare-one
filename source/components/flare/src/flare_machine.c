@@ -29,11 +29,11 @@ FLAREMACHINE flare;
 static int left = 0;                                                                // Clocks of this line still to run
 static uint32_t lastDMAs = 0;
 
-bool FLAREInitialise(const uint8_t *rom) {
-    if (!MEMInitialise(&flarePorts) || !FDSPInitialise() || !VIDInitialise()) return false;
-    MEMLoad(0,rom,FLARE_PAGE_SIZE);MEMLoad(ROM1,rom + FLARE_PAGE_SIZE,FLARE_PAGE_SIZE);
+bool FLAREInitialise(void) { return MEMInitialise(&flarePorts) && FDSPInitialise() && VIDInitialise(); }
+
+void FLARESetROMs(const uint8_t *rom0,const uint8_t *rom1) {
+    MEMLoad(0,rom0,FLARE_PAGE_SIZE);MEMLoad(ROM1,rom1,FLARE_PAGE_SIZE);
     FLAREReset();
-    return true;
 }
 
 /**

@@ -469,6 +469,7 @@ def Main():
   rm <file> ...                 delete files, or empty directories
   mv <old> <new>                rename a file
   mkdir <dir>                   make a directory
+  roms [local dir]              put the ROMs in /roms/flare1 (from build/roms/flare1)
 
   reset                         restart it
   sound                         what was played in the last 10ms
@@ -528,6 +529,16 @@ def Run(link,words,args):
         Need(words,0,1,"ls [dir]")
         for name,isDirectory,size in storage.List(words[0] if words else "/"):
             print("{0:>10}  {1}".format("<dir>" if isDirectory else size,name))
+    elif command == "roms":
+        Need(words,0,1,"roms [local dir]")
+        source = words[0] if words else os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../build/roms/flare1")
+        if not os.path.isdir(source) or not os.listdir(source): raise ControlError("There are none in {0} : see documents/roms.md".format(source))
+        for name in ("/roms","/roms/flare1"):
+            if (name.split("/")[-1],True) not in [ (n,d) for n,d,_ in storage.List(name.rsplit("/",1)[0] or "/") ]: storage.MakeDirectory(name)
+        for name in sorted(os.listdir(source)):
+            data = open(os.path.join(source,name),"rb").read()
+            storage.WriteAll("/roms/flare1/" + name,data,Progress(name,len(data)))
+            print("/roms/flare1/{0} : {1} bytes".format(name,len(data)))
     elif command == "get":
         Need(words,1,2,"get <file> [local]")
         data = storage.ReadAll(words[0])

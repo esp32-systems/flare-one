@@ -2,6 +2,13 @@
 
 What has changed, newest first.
 
+## 25th December 2026
+
+- **The ROMs are files on the SD card**, in `/roms/flare1`, and aren't built in. If one is missing the display says so, and it starts when they are there. `control.py roms` sends them.
+- **There is a Windows version.**
+- The framework is the reference design's, as the other systems have.
+- The ROMs, disks, demo and guide were taken out of the repository and its history. There are documents for installing it, the ROMs, what is left and GitHub.
+
 ## 24th December 2026
 
 - **The board's 50Hz display is steadier.** Its lines are now a whole number of the DSI link's clocks, and it is 50.04Hz. The owner saw it glitch now and then before, and says that it is better.

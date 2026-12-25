@@ -42,7 +42,8 @@ typedef struct {
 } FLARESTATISTICS;
 
 //      flare_machine.c
-bool FLAREInitialise(const uint8_t *rom);                                           // 32K : both. false if there isn't the memory
+bool FLAREInitialise(void);                                                         // false if there isn't the memory
+void FLARESetROMs(const uint8_t *rom0,const uint8_t *rom1);                         // 16K each. They are copied, then it is reset
 void FLAREReset(void);
 void FLARERunFrame(bool draw);
 int FLAREBeamX(void);                                                               // The horizontal count now

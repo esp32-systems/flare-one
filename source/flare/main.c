@@ -30,6 +30,7 @@
 #include "control_module.h"
 #include "input.h"
 #include "menu.h"
+#include "roms_module.h"
 #include <string.h>
 #include <stdlib.h>
 #ifdef CPU_DEBUGGER
@@ -47,7 +48,7 @@
 #define FIRST_DISK      "/flare/system.dsk"
 #endif
 
-extern const uint8_t flare_rom[];
+static ROMFILE roms[] = { { "FL1_ROM0_0000.rom",FLARE_PAGE_SIZE },{ "FL1_ROM1_CC00.rom",FLARE_PAGE_SIZE },{ NULL } };
 
 static int speed = -1;
 static const char *disks[FDC_DRIVES];
@@ -183,7 +184,12 @@ int MAINPROGRAM(void) {
     HIDInitialise();
     SNDInitialise();
     NETInitialise();
-    if (!FLAREInitialise(flare_rom)) { LOG("Not enough memory");return 1; }
+    if (!FLAREInitialise()) { LOG("Not enough memory");return 1; }                  // (Before the network and USB break the memory up.)
+    CTLSetWaiting(true);
+    if (!ROMLoad("flare1",roms,CTLUpdate)) return 1;
+    FLARESetROMs(roms[0].data,roms[1].data);
+    ROMFree(&roms[0]);ROMFree(&roms[1]);
+    CTLSetWaiting(false);
     _Options();
     if (FSNDInitialise(SNDGetSampleFrequency()) && soundFile == NULL) SNDSetSource(FSNDFill);
     INPInitialise();

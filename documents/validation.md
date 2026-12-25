@@ -9,7 +9,7 @@ What has been tested, in order of complexity, simplest first.
 
 ## Flare One programs
 
-All that are known of. They are in `software/flareone` and `software/sources`.
+All that are known of. They aren't in the repository.
 
 | Test | Subsystem | PC | Board | User tested | What it checks | What was seen |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- |

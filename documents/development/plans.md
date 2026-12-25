@@ -14,14 +14,14 @@ An emulator of the Flare One (Flare Technology, 1988) : a Z80, a blitter, a DSP 
 - **An emulator of the Flare One's hardware, based on the C128 work.**
 - **The Z80 is the C128's**, as it is better than the Enterprise's. (Looked at on 24th December 2026 : see "What is reused".)
 - **Start again.** `/aux/claude/old/flare` isn't to be copied from.
-- The guide is `documents/FLARE_ONE_text.pdf`. ROMs, disks and sources are in `software/`.
+- The guide is `documents/reference/FLARE_ONE_text.pdf`. ROMs, disks and sources are in `software/`. Neither is in the repository any more.
 
 ## Ground rules
 
 - **Code is only copied from the owner's projects in `/aux/claude`**, as listed in "What is reused", and never from `old/flare`. Those projects aren't changed.
 - **Slipstream and MAME are read for facts, and run to compare with. None of their code is copied.** Both are in `old/flare/resources`.
 - **Nothing derived from xemu comes across** (C128's `vic2e`, which is GPL). It isn't needed.
-- **The guide and `software/` are committed** (the owner, 24th December 2026). The build takes the ROMs from `software/`.
+- **The guide and `software/` are only on this PC** (25th December 2026). They were committed at first, and were taken out so that it can be uploaded : `sources.md`. The ROMs are files on the SD card : `../roms.md`.
 - **This project is MIT licensed** (the owner). So nothing under the GPL can be copied in. What others wrote keeps its own notice : the lt8912b driver, and the Flare One assembler in `software/sources`, which is MIT too. The ROMs, CP/M, the demo and the guide came with no licence.
 - **When sources disagree** : the demo's source, which ran on the machine ; then the guide with its handwritten corrections ; then Slipstream ; then MAME.
 - **Style** : as `c128`. The boxed header, `/** @brief */`, comments after code in column 85, one component for each chip. Where behaviour is from the guide, give the page.
@@ -82,7 +82,7 @@ New : memory and ports, the video, the blitter, the DSP, the `.FL1` loader, and 
 
 ```
 Makefile                      top level : build, clean, emulators
-software/                     the ROMs, disks, demo and assembler source
+software/                     the ROMs, disks, demo and assembler source (not in the repository)
 source/flare/                 the application : main.c, menu, settings, Makefile
 source/components/
     common display usb hid keyboard sound storage network control      from c128

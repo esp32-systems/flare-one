@@ -14,7 +14,7 @@ An emulator of the Flare One : a Z80, a blitter, a DSP and a direct colour video
 
 ## What to do next
 
-Nothing is planned. What the owner hasn't seen or heard is in `../validation.md`, "User tested". The owner has tried the hardware on the board (25th December 2026). This would be worth doing :
+Its version 1.0 : `../todo.md` and `github.md`. What the owner hasn't seen or heard is in `../validation.md`, "User tested". The owner has tried the hardware on the board (25th December 2026). This would be worth doing :
 
 - Try the other programs on the board's monitor. The owner has seen the 50Hz display, which seems fine, and heard the demo's explosion.
 
@@ -33,11 +33,11 @@ Nothing is planned. What the owner hasn't seen or heard is in `../validation.md`
 - **The Z80 is the C128's** (the owner, 24th December 2026), not the Enterprise's : `/aux/claude/c128/source/components/z80`. Its instructions are made by `/aux/claude/spec-next/source/scripts/z80gen.py`.
 - Other code is copied only from `/aux/claude`, and noted in `plans.md`, "What is reused". Don't change the other projects.
 - Slipstream and MAME are read for facts and run to compare with, never copied.
-- The guide and `software/` are in git, and this project is MIT licensed (the owner, 24th December 2026).
+- This project is MIT licensed (the owner, 24th December 2026). The guide and `software/` are on this PC, but aren't in git : `sources.md`.
 
 These are `c128`'s rules, taken to be wanted here too :
 
-- Commit to the local repository at the end of each phase. Never push unless asked.
+- Commit at the end of each stage, and push it : `github.md`.
 - Every document is a `.md` file, in short plain sentences. If something the user can see changes, change its document.
 - Test what a change affects, not everything every time.
 - Keep `../validation.md` up to date as each result is known. It is only for programs from outside.

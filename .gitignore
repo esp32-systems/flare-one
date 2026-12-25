@@ -48,6 +48,9 @@ Thumbs.db
 #
 source/runtime/storage/
 #
-#       Made from the ROMs in software/ by the build.
+#       The ROMs, disks, demo and guide aren't ours to publish (documents/roms.md, development/sources.md).
 #
-rom.c
+software/
+documents/reference/
+disks/
+/roms/

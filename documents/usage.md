@@ -10,8 +10,9 @@ In `source/flare` :
 | --- | --- |
 | `make emulator` | The PC version, `build/flare` |
 | `make upload` | Build it for the board, and send it |
+| `make windows` | The Windows version, `build/windows/flare.exe` |
 
-The ROMs come from `software/flareone/roms` (`ROMSOURCE` in the Makefile), and are checked.
+Its ROMs are files, which it needs to start : `roms.md`.
 
 `python3 source/scripts/buildfl1.py` makes the Hitchhikers demo, as `build/hitch.fl1`. It needs cmake, flex and bison.
 

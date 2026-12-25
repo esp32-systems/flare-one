@@ -92,7 +92,8 @@ static void _Program(int n) {
 }
 
 int main(void) {
-    if (!FLAREInitialise(rom)) return 1;
+    if (!FLAREInitialise()) return 1;
+    FLARESetROMs(rom,rom + FLARE_PAGE_SIZE);
     for (int i = 0;i < PROGRAMS;i++) _Program(i);
     printf("Ports : %d tests, %d wrong\n",tests,wrong);
     return wrong != 0;

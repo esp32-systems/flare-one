@@ -2,6 +2,10 @@
 
 What has changed, newest first.
 
+## 25th December 2026 : version 1.0
+
+- **Version 1.0 is released.**
+
 ## 25th December 2026
 
 - **The ROMs are files on the SD card**, in `/roms/flare1`, and aren't built in. If one is missing the display says so, and it starts when they are there. `control.py roms` sends them.

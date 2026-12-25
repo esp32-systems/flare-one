@@ -14,10 +14,9 @@ An emulator of the Flare One : a Z80, a blitter, a DSP and a direct colour video
 
 ## What to do next
 
-Nothing is planned. What the owner hasn't seen or heard is in `../validation.md`, "User tested". These would be worth doing :
+Nothing is planned. What the owner hasn't seen or heard is in `../validation.md`, "User tested". The owner has tried the hardware on the board (25th December 2026). This would be worth doing :
 
 - Try the other programs on the board's monitor. The owner has seen the 50Hz display, which seems fine, and heard the demo's explosion.
-- Try a real keyboard, gamepad and mouse on the board. `control.py` put keys in at the same place as USB's, and pretended to be the mouse on the PC and the joystick.
 
 ## What was checked, and what wasn't
 

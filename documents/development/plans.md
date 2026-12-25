@@ -91,7 +91,7 @@ source/components/
     flare/                    memory, ports, interrupts, frame loop, keys, .FL1
 source/runtime/               the PC's hardware layer
 source/environment/           the build system, board and PC
-source/scripts/               control.py, boardlog.py, z80gen.py, getroms.py
+source/scripts/               control.py, flash.py, boardlog.py, z80gen.py, getroms.py
 source/tests/                 test applications ; tests/sanity is phase 1's
 documents/                    these
 ```

@@ -1,8 +1,14 @@
 # GitHub, and putting it on the board
 
-The repository is https://github.com/esp32-systems/flare-one, which is private.
+The repository is https://github.com/esp32-systems/flare-one, which is private. `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
 
-**GitHub doesn't build it yet** : there is no `.github/workflows/build.yml`. The other systems' projects have one, which builds for Linux, Windows and the board at each push, and makes a release from a tag.
+| | |
+| --- | --- |
+| `flare-linux` | The program, and SDL3. Built on Ubuntu 24.04, so for that or newer |
+| `flare-windows` | The program, and SDL3. It is built on Linux, then started on Windows |
+| `flare-board` | One file for the board, `flare-board.bin` |
+
+They are at the bottom of the run's page, under "Actions", and are kept for 90 days. Each has the licence and the documents, and none has the ROMs.
 
 ## A release
 
@@ -15,7 +21,7 @@ The repository is https://github.com/esp32-systems/flare-one, which is private.
 build/flare -headless -storage <directory> -speed 0 -frames 1500 -type ' \w\w\wDIR\n' -screenshot 1.ppm
 ```
 
-3. The same on the board, with the file that GitHub built, and `control.py` : `type`, `shot`, and `cores` for the speed, which should be 50 frames a second.
+3. When GitHub has built it, `python3 source/scripts/flash.py` puts its file on the board, if it is free. Then the same, with `control.py` : `type`, `shot`, and `cores` for the speed, which should be 50 frames a second.
 
 If all that is right, `git tag v1.0`, and `git push origin v1.0`. **Then test the release's own files**, as they were built again, and write in the release what was checked.
 
@@ -23,6 +29,7 @@ If all that is right, `git tag v1.0`, and `git push origin v1.0`. **Then test th
 
 | | |
 | --- | --- |
+| `python3 source/scripts/flash.py` | Fetch GitHub's latest, and put it on the board. It needs `gh`, signed in |
 | `make upload`, in `source/flare` | Build it here, and send it |
 | `esptool write-flash 0 flare-board.bin` | A ready made file : `../install.md` has it for users |
 

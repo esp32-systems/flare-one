@@ -2,7 +2,7 @@
 
 Outstanding work only. **When something is done, take it out of here.** As of 25th December 2026.
 
-- Its version 1.0 : `development/github.md`. GitHub doesn't build it yet.
+- Its version 1.0 : `development/github.md`.
 
 ## For the owner
 

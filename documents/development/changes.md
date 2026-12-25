@@ -6,6 +6,7 @@ What has changed, newest first.
 
 - **The ROMs are files on the SD card**, in `/roms/flare1`, and aren't built in. If one is missing the display says so, and it starts when they are there. `control.py roms` sends them.
 - **There is a Windows version.**
+- With its ROMs on the card, the board starts CP/M and lists the disk as the PC does, at 50 frames a second, with 18% of core 0.
 - The framework is the reference design's, as the other systems have.
 - The ROMs, disks, demo and guide were taken out of the repository and its history. There are documents for installing it, the ROMs, what is left and GitHub.
 

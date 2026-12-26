@@ -84,7 +84,7 @@ static void _Save(DRIVE *d) {
 void FDCFlush(void) { for (int i = 0;i < FDC_DRIVES;i++) _Save(&drives[i]); }
 
 void FDCUpdate(void) {
-    if (motor > 0) motor--;
+    if (motor > 0) { motor--;STGLoading(); }
     if (quiet > 0 && --quiet == 0) FDCFlush();
 }
 

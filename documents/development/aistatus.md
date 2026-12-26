@@ -1,6 +1,6 @@
 # Status, for an AI picking this up
 
-**Version 1.0 is released**, and its own files were tried on Linux, Windows (Wine) and the board, where it keeps to full speed (25th December 2026).
+**Version 1.1 is released**, and its own files were tried on Linux, Windows (Wine) and the board, where it keeps to full speed (26th December 2026).
 
 Started 24th December 2026, so that another model (or person) can carry on. It stands alone : read this first, then `plans.md`, then `hardware.md`, then the document for the part you are working on.
 

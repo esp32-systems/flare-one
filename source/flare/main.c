@@ -161,8 +161,10 @@ static uint8_t _ReadPage(int page,uint16_t a) { return flareMemory.read[page][a 
  */
 static void _Information(int line,char *buffer) {
     const uint8_t *b = flareMemory.bank;
-    if (line == 0) sprintf(buffer,"BANKS %02X %02X %02X %02X",b[0],b[1],b[2],b[3]);
-    else if (line == 1) sprintf(buffer,"BEAM %3d,%3d %s%s",FLAREBeamX(),flare.line,fvid.pending ? "V" : "-",KEYInterrupts() ? "K" : "-");
+    if (line == 0) sprintf(buffer,"BNK\t%02X %02X %02X %02X",b[0],b[1],b[2],b[3]);
+    else if (line == 1) sprintf(buffer,"BX\t%d\tBY\t%d",FLAREBeamX(),flare.line);  // The beam
+    else if (line == 2) sprintf(buffer,"VI\t%d",fvid.pending ? 1 : 0);              // Interrupts : the video's, and the keys'
+    else if (line == 3) sprintf(buffer,"KI\t%d",KEYInterrupts() ? 1 : 0);
     else buffer[0] = '\0';
 }
 #endif

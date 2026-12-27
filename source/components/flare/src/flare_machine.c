@@ -19,6 +19,9 @@
 #include "flareblit_module.h"
 #include "flaredsp_module.h"
 #include "wd1770_module.h"
+#ifdef CPU_DEBUGGER
+#include "z80_debugger.h"
+#endif
 
 #define LOST_Z80        (11)                                                        // Clocks of a line lost to the video and refresh [7]
 #define LOST_BLITTER    (25)                                                        // and when the blitter is running [8]
@@ -89,6 +92,9 @@ static void KEEPINRAM(_Line)(void) {
  * @brief      Run until the vertical count is 0 again. A program can change the count, so it may not be 312 lines.
  */
 void FLARERunFrame(bool draw) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     VIDStartFrame(draw);
     for (int n = 0;n < FLARE_LINES * 2;n++) {
         _Line();

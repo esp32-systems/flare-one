@@ -55,6 +55,21 @@ Put disks and programs on the SD card, in `/flare`. One called `system.dsk` ther
 
 All the others are the Flare One's own, as it uses a PC's keyboard.
 
+## The debugger
+
+| | |
+| --- | --- |
+| Scroll Lock | Stop, and run again |
+| F5, Escape | Run |
+| F7, F8 | One instruction, or over a call |
+| F9 | A breakpoint at the top line, or none |
+| F2 | Back to where it is |
+| F1 | Restart |
+| F3, then F4 and F6 | The memory is a page of the RAM, and the one before or after |
+| 0-9, A-F | The code's address. With Shift, the memory's |
+| Up, Down | The memory, a screenful back or on |
+| Tab, held | The picture |
+
 ## The menu
 
 The arrows move and change, RETURN chooses, and ESC goes back.
@@ -76,6 +91,10 @@ The first gamepad is the joystick, or the keypad if the menu says so. The mouse 
 
 In the Hitchhikers demo the mouse moves the hand, once it has said hello in all its languages, which takes most of a minute. Click on a flag or an arrow.
 
-## From a PC
+## Controlling it from the PC
 
-`python3 source/scripts/control.py` controls the board over its USB-C lead, or the PC version with `-r`. With nothing after it, it lists what it can do : copying files, changing disks, typing, running programs, looking at memory and the chips, and saving the picture.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+
+```
+control.py shot   save the display, as shot.png
+```

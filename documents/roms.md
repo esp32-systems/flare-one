@@ -4,11 +4,11 @@ The Flare One needs two. Neither is in the repository, or built in.
 
 ## Where they go
 
-**`/roms/flare1/` on the SD card**, each as a file of its own, with the name it has below. Make the two directories, and put them there. There is nothing to build or join.
+**`/roms/flare-one/` on the SD card**, each as a file of its own, with the name it has below. Make the two directories, and put them there. There is nothing to build or join.
 
 - If either is missing, or is the wrong size, the display lists it. It starts by itself when they are both there.
-- Or send them from the PC to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`. It sends what is in `build/roms/flare1`, or in a directory given after it.
-- **On the PC** the "SD card" is the `-storage` directory, so it is `roms/flare1/` in that. If they aren't there, `roms/flare1/` beside the program is looked in.
+- Or send them from the PC to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`. It sends what is in `build/roms/flare-one`, or in a directory given after it.
+- **On the PC** the "SD card" is the `-storage` directory, so it is `roms/flare-one/` in that. If they aren't there, `roms/flare-one/` beside the program is looked in.
 
 ## What is needed
 

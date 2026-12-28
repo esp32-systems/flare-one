@@ -53,7 +53,7 @@
 #ifdef RUNTIME
 #define FIRST_DIRECTORY "/"
 #else
-#define FIRST_DIRECTORY "/flare"                                                    // The rest of the card is for other things.
+#define FIRST_DIRECTORY "/flare-one"                                                    // The rest of the card is for other things.
 #endif
 #define KEYS            (16)                                                        // In the queue, a power of 2
 

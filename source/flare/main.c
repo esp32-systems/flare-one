@@ -45,7 +45,7 @@
 #ifdef RUNTIME
 #define FIRST_DISK      "/system.dsk"
 #else
-#define FIRST_DISK      "/flare/system.dsk"
+#define FIRST_DISK      "/flare-one/system.dsk"
 #endif
 
 static ROMFILE roms[] = { { "FL1_ROM0_0000.rom",FLARE_PAGE_SIZE },{ "FL1_ROM1_CC00.rom",FLARE_PAGE_SIZE },{ NULL } };
@@ -188,7 +188,7 @@ int MAINPROGRAM(void) {
     NETInitialise();
     if (!FLAREInitialise()) { LOG("Not enough memory");return 1; }                  // (Before the network and USB break the memory up.)
     CTLSetWaiting(true);
-    if (!ROMLoad("flare1",roms,CTLUpdate)) return 1;
+    if (!ROMLoad("flare-one",roms,CTLUpdate)) return 1;
     FLARESetROMs(roms[0].data,roms[1].data);
     ROMFree(&roms[0]);ROMFree(&roms[1]);
     CTLSetWaiting(false);

@@ -20,7 +20,7 @@ from control import *
 
 NAME = "the Flare One"
 GREETING = "FLARECONTROL"
-ROMS = "flare1"
+ROMS = "flare-one"
 HAS = "sound network profile regs type joy mouse"
 FRAME_RATE = 11822983 / (312 * 757)   # 50.06 frames a second
 REGISTERS = ["AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","EI","HALT","INT","B0","B1","B2","B3"]

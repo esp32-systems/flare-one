@@ -4,7 +4,7 @@ What has changed, newest first.
 
 ## Not released yet
 
-- **Its directories on the SD card have the same name as the project** : `/flare` is now `/flare-one`, and `/roms/flare1` is `/roms/flare-one`. Rename yours, or it won't find your files.
+- **On the SD card, everything is in `/flare-one`** : the ROMs in `/flare-one/system`, which were in `/roms`. It was `/flare` for the rest. Move yours, or it won't find them.
 
 ## 28th December 2026 : version 1.2
 

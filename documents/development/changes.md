@@ -2,7 +2,7 @@
 
 What has changed, newest first.
 
-## Not released yet
+## 28th December 2026 : version 1.3
 
 - **On the SD card, everything is in `/flare-one`** : the ROMs in `/flare-one/system`, which were in `/roms`. It was `/flare` for the rest. Move yours, or it won't find them.
 

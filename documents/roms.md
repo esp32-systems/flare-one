@@ -8,7 +8,7 @@ The Flare One needs two. Neither is in the repository, or built in.
 
 - If either is missing, or is the wrong size, the display lists it. It starts by itself when they are both there.
 - Or send them from the PC to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`. It sends what is in `build/roms/flare-one`, or in a directory given after it.
-- **On the PC** the "SD card" is the `-storage` directory, so it is `roms/flare-one/` in that. If they aren't there, `roms/flare-one/` beside the program is looked in.
+- **On the PC** the "SD card" is the `-storage` directory, so it is `flare-one/system/` in that. If they aren't there, `roms/flare-one/` beside the program is looked in.
 
 ## What is needed
 

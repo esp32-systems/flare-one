@@ -58,6 +58,7 @@ static uint8_t _KeypadBit(uint8_t code) {
 static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {
     if (isDown && MENKey(code)) return;
     #ifdef CPU_DEBUGGER
+    if (isDown) DBGKeyPressed(code);
     if (isDown && DBGIsStopped()) return;                                           // They are the debugger's.
     #endif
     if (code == KEY_ESC && isDown && (modifiers & 0x11) != 0) { resetWanted = true;return; }

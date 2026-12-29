@@ -2,6 +2,10 @@
 
 What has changed, newest first.
 
+## Since version 1.3
+
+- **A quick tap of Scroll Lock always stops it for the debugger**, and quick taps of the debugger's own keys work too. One that was let go before the debugger looked was missed.
+
 ## 28th December 2026 : version 1.3
 
 - **On the SD card, everything is in `/flare-one`** : the ROMs in `/flare-one/system`, which were in `/roms`. It was `/flare` for the rest. Move yours, or it won't find them.

@@ -2,14 +2,12 @@
 
 What has changed, newest first.
 
-## Since version 1.3
+## 29th December 2026 : version 1.3
 
+- **On the SD card, the ROMs go in `/systems/roms/flare-one`**, which were in `/roms`. **Everything else is in `/flare-one`**, which was `/flare`. Move yours, or it won't find them.
 - **A quick tap of Scroll Lock always stops it for the debugger**, and quick taps of the debugger's own keys work too. One that was let go before the debugger looked was missed.
-
-## 28th December 2026 : version 1.3
-
-- **On the SD card, everything is in `/flare-one`** : the ROMs in `/flare-one/system`, which were in `/roms`. It was `/flare` for the rest. Move yours, or it won't find them.
 - **The menu's lists start in `/flare-one`**, if it is there and nothing has been chosen yet, and not at the top of the card.
+- **The lists of files show everything.** What can't be used here is grey, after the rest.
 
 ## 28th December 2026 : version 1.2
 

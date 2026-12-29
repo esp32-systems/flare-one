@@ -56,7 +56,7 @@ Espressif, who make the board's processor, have a web page called esptool-js tha
 
 ### Adding the ROMs
 
-Put the board's SD card in your PC. Create a folder on it called `flare-one`, and inside that a folder called `system`. Copy the ROM files into the `system` folder, then put the card back in the board and restart it.
+Put the board's SD card in your PC. Create a folder on it called `systems`, inside that one called `roms`, and inside that one called `flare-one`. Copy the ROM files into the `flare-one` folder, then put the card back in the board and restart it.
 
 If a ROM is missing, the screen tells you which one.
 
@@ -102,6 +102,6 @@ If the window lists ROMs instead of starting, those files are missing or are the
 
 ### Using disks and programs
 
-Copy disks (`.dsk`, 720K) and programs (`.fl1`) into a folder called `flare` on the SD card, or, on Windows, into the folder with the program. A disk called `system.dsk` goes into the first drive by itself. Press Print Screen for the menu, to choose others.
+Copy disks (`.dsk`, 720K) and programs (`.fl1`) into a folder called `flare-one` on the SD card, or, on Windows, into the folder with the program. A disk called `system.dsk`, with the ROMs on the SD card or in the program's folder on Windows, goes into the first drive by itself. Press Print Screen for the menu, to choose others.
 
 `usage.md` describes the menu, the keys and the other options.

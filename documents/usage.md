@@ -43,7 +43,7 @@ A letter typed while a disk is being looked at is lost. The real one's ROM does 
 
 ## The board
 
-Put disks and programs on the SD card, in `/flare-one`. One called `system.dsk` there goes in the first drive by itself, if nothing else is in it. **After saving, wait a second before turning it off.**
+Put disks and programs on the SD card, in `/flare-one`. One called `system.dsk` in `/systems/roms/flare-one` goes in the first drive by itself, if nothing else is in it. **After saving, wait a second before turning it off.**
 
 ## Keys that aren't the Flare One's
 

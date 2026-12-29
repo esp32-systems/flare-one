@@ -24,6 +24,7 @@
 //          -debug              Start stopped, in the debugger (Scroll Lock)
 //
 
+#include "storage_module.h"
 #include "flare.h"
 #include "flare_machine.h"
 #include "wd1770_module.h"
@@ -45,7 +46,7 @@
 #ifdef RUNTIME
 #define FIRST_DISK      "/system.dsk"
 #else
-#define FIRST_DISK      "/flare-one/system.dsk"
+#define FIRST_DISK      STG_ROMS "flare-one/system.dsk"
 #endif
 
 static ROMFILE roms[] = { { "FL1_ROM0_0000.rom",FLARE_PAGE_SIZE },{ "FL1_ROM1_CC00.rom",FLARE_PAGE_SIZE },{ NULL } };

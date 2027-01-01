@@ -103,6 +103,7 @@ int main(void) {
 int32_t FSOpenMode(char *name,int mode) { return -1; }
 int32_t FSSize(int32_t h) { return 0; }
 int32_t FSClose(int32_t h) { return 0; }
+void STGLoading(void) {}
 int32_t FSRead(int32_t h,void *data,uint32_t size) { return 0; }
 int32_t FSWrite(int32_t h,void *data,uint32_t size) { return 0; }
 int32_t FSSeek(int32_t h,uint32_t position) { return 0; }

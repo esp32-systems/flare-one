@@ -30,6 +30,7 @@ int32_t FSSeek(int32_t h,uint32_t pos) { at = pos;return 0; }
 int32_t FSRead(int32_t h,void *data,uint32_t n) { memcpy(data,file + at,n);at += n;return n; }
 int32_t FSWrite(int32_t h,void *data,uint32_t n) { memcpy(file + at,data,n);at += n;writes++;return n; }
 int32_t FSClose(int32_t h) { return 0; }
+void STGLoading(void) {}
 int32_t FSStatus(char *name,FSOBJECTINFO *info) { memset(info,0,sizeof(*info));info->isProtected = isProtected;return 0; }
 
 static int tests = 0,wrong = 0;

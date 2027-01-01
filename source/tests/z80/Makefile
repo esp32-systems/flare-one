@@ -6,7 +6,7 @@ include ../../environment/system.make
 
 BUILD = $(ROOTDIR)../build
 LIB = $(ROOTDIR)components/
-ZEX ?= /aux/claude/spec-next/source/tests/z80/build
+ZEX ?= ../../../../spectrum-next/source/tests/z80/build
 
 test:
 	mkdir -p $(BUILD)

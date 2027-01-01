@@ -8,7 +8,7 @@ This is an emulator of the Flare One, Flare Technology's prototype of 1988, for 
 | :-: | --- |
 | **The machine** | A Z80, 1MB, the blitter, the DSP, and 256 colours. |
 | **Programs** | CP/M from a disk (720K, `.dsk`), or a `.FL1` file from the menu. |
-| **The menu (Print Screen)** | Drives, programs, the joystick, speed and volume. |
+| **The menu (Ctrl-F11)** | Drives, programs, the joystick, speed and volume. |
 | **The debugger (Scroll Lock)** | Registers, code, the banks, the beam and memory. |
 
 ```

@@ -6,7 +6,7 @@ SOURCES = videotest.c $(LIB)flarevideo/src/flarevideo.c $(LIB)flare/src/flare_me
 
 test:
 	mkdir -p $(BUILD)
-	$(CC) -O2 -Wall -Wno-unused-function -Wno-unused-variable -DRUNTIME $(foreach p,common flare flarevideo z80,-I$(LIB)$(p)/include) -o $(BUILD)/videotest $(SOURCES)
+	$(CC) -O2 -Wall -Wno-unused-function -Wno-unused-variable -DRUNTIME $(foreach p,common flare flarevideo z80,-I$(LIB)$(p)/include) $(patsubst %,-I%,$(wildcard ../../../shared/systems/*/include ../../../shared/parts/*/include)) -o $(BUILD)/videotest $(SOURCES)
 	$(BUILD)/videotest
 
 .PHONY: test

@@ -10,7 +10,7 @@ ZEX ?= /aux/claude/spec-next/source/tests/z80/build
 
 test:
 	mkdir -p $(BUILD)
-	$(CC) -O2 -Wall -Wno-unused-function -DRUNTIME $(foreach p,common flare z80,-I$(LIB)$(p)/include) -o $(BUILD)/zex zex.c $(LIB)flare/src/flare_memory.c $(LIB)z80/src/z80.c
+	$(CC) -O2 -Wall -Wno-unused-function -DRUNTIME $(foreach p,common flare z80,-I$(LIB)$(p)/include) $(patsubst %,-I%,$(wildcard ../../shared/systems/*/include ../../shared/parts/*/include)) -o $(BUILD)/zex zex.c $(LIB)flare/src/flare_memory.c $(LIB)z80/src/z80.c
 	$(BUILD)/zex $(ZEX)/zexdoc.com >$(BUILD)/zexdoc.log & $(BUILD)/zex $(ZEX)/zexall.com >$(BUILD)/zexall.log ; wait
 	grep -c OK $(BUILD)/zexdoc.log $(BUILD)/zexall.log
 	! grep -i error $(BUILD)/zexdoc.log $(BUILD)/zexall.log

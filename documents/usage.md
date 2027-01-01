@@ -43,7 +43,7 @@ A letter typed while a disk is being looked at is lost. The real one's ROM does 
 
 ## The board
 
-Put disks and programs on the SD card, in `/flare-one`. One called `system.dsk` in `/systems/roms/flare-one` goes in the first drive by itself, if nothing else is in it. **After saving, wait a second before turning it off.**
+Put disks and programs on the SD card, in `/software/flare-one`. One called `system.dsk` in `/systems/roms/flare-one` goes in the first drive by itself, if nothing else is in it. **After saving, wait a second before turning it off.**
 
 ## Keys that aren't the Flare One's
 
@@ -83,7 +83,7 @@ The arrows move and change, RETURN chooses, and ESC goes back.
 | Speed, Volume | |
 | Display | The board's, 60Hz or 50Hz. 50Hz is smoother, if the monitor can. It goes back by itself if you don't say that you can see it |
 
-What is changed is kept in `flare.cfg`, in `/flare-one` on the board.
+What is changed is kept in `flare.cfg`, in `/software/flare-one` on the board.
 
 ## Joystick, mouse and light pen
 

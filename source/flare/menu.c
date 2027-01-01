@@ -53,7 +53,7 @@
 #ifdef RUNTIME
 #define FIRST_DIRECTORY "/"
 #else
-#define FIRST_DIRECTORY "/flare-one"                                                    // The rest of the card is for other things.
+#define FIRST_DIRECTORY "/software/flare-one"                                       // The rest of the card is for other things.
 #endif
 #define KEYS            (16)                                                        // In the queue, a power of 2
 
@@ -100,7 +100,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/flare-one",&info) >= 0 && info.isDirectory) strcpy(directory,"/flare-one");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/flare-one",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/flare-one");
 }
 
 static void _Open(void);

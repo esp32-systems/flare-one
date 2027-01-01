@@ -28,6 +28,8 @@ A letter typed while a disk is being looked at is lost. The real one's ROM does 
 
 | Option | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-a <file>` `-b <file>` | The disk in each drive : 720K, `.dsk` |
 | `-load <file>` | A `.FL1` program on the PC : loaded and run |
 | `-genlock <file>` | A picture on the PC to be behind the Flare One's : a PPM file, 256 x 256 |

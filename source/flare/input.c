@@ -11,6 +11,7 @@
 //
 //      Print Screen    The menu
 //      Ctrl-Escape     Restart
+//      Ctrl-F12        Turbo, on or off
 //
 //      The first gamepad is the joystick, or the keypad if the menu says so : 8 4 6 2, and 0 or 5 to fire. The mouse is the
 //      light pen when its left button is held, and the Hitchhikers demo's controller.
@@ -31,7 +32,7 @@
 #define WHEEL_TOP       (22)
 #define WHEEL_BOTTOM    (83)
 
-static volatile bool resetWanted = false;
+static volatile bool turboWanted = false,resetWanted = false;
 static volatile uint8_t keypadBits = 0;
 static int keypad = 0;
 
@@ -62,6 +63,7 @@ static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {
     if (isDown && DBGIsStopped()) return;                                           // They are the debugger's.
     #endif
     if (code == KEY_ESC && isDown && (modifiers & 0x11) != 0) { resetWanted = true;return; }
+    if (code == KEY_F12 && isDown && (modifiers & 0x11) != 0) { turboWanted = true;return; }
     const uint8_t bit = keypad ? _KeypadBit(code) : 0;
     if (bit != 0) { keypadBits = isDown ? keypadBits | bit : keypadBits & ~bit;return; }
     KEYPress(code,isDown);
@@ -99,5 +101,6 @@ static void _Mouse(void) {
 void INPUpdate(void) {
     KEYSetJoystick(_Pad() | keypadBits);
     _Mouse();
+    if (turboWanted) { turboWanted = false;FLARESetSpeed(FLAREGetSpeed() == 0 ? 1 : 0); }
     if (resetWanted) { resetWanted = false;FLAREReset(); }
 }

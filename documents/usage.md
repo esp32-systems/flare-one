@@ -52,6 +52,7 @@ Put disks and programs on the SD card, in `/software/flare-one`. One called `sys
 | Print Screen | The menu |
 | Ctrl-Escape | Restart |
 | Scroll Lock | The debugger |
+| Ctrl-F12 | Turbo : as fast as it will go, and back to normal |
 
 All the others are the Flare One's own, as it uses a PC's keyboard.
 
